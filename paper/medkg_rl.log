@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.25 (TeX Live 2023/Debian) (preloaded format=pdflatex 2026.12.18)  18 DEC 2026 11:12
+This is pdfTeX, Version 3.141592653-2.6-1.40.25 (TeX Live 2023/Debian) (preloaded format=pdflatex 2026.12.18)  18 DEC 2026 12:46
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -441,22 +441,22 @@ Package hyperref Info: Link coloring OFF on input line 11.
 
 
 ]
-Underfull \hbox (badness 10000) in paragraph at lines 121--128
+Underfull \hbox (badness 10000) in paragraph at lines 123--130
 []\OT1/ptm/b/n/10 Safe med-i-ca-tion rec-om-men-da-tion. \OT1/ptm/m/n/10 Safe-D
 rug [[]5[]],
  []
 
 
-Underfull \hbox (badness 4254) in paragraph at lines 145--150
+Underfull \hbox (badness 4254) in paragraph at lines 147--152
 []\OT1/ptm/b/n/10 Knowledge-graph path rea-son-ing for ex-pla-na-tion.
  []
 
-LaTeX Font Info:    Trying to load font information for U+msa on input line 154
+LaTeX Font Info:    Trying to load font information for U+msa on input line 156
 .
 (/usr/share/texlive/texmf-dist/tex/latex/amsfonts/umsa.fd
 File: umsa.fd 2013/01/14 v3.01 AMS symbols A
 )
-LaTeX Font Info:    Trying to load font information for U+msb on input line 154
+LaTeX Font Info:    Trying to load font information for U+msb on input line 156
 .
 
 (/usr/share/texlive/texmf-dist/tex/latex/amsfonts/umsb.fd
@@ -471,21 +471,21 @@ Overfull \hbox (26.44267pt too wide) in paragraph at lines 6--22
 <figures/learning_curves.png, id=114, 344.36655pt x 219.7008pt>
 File: figures/learning_curves.png Graphic file (type png)
 <use figures/learning_curves.png>
-Package pdftex.def Info: figures/learning_curves.png  used on input line 251.
+Package pdftex.def Info: figures/learning_curves.png  used on input line 253.
 (pdftex.def)             Requested size: 252.0pt x 160.77246pt.
  (./tables/robustness.tex)
 <figures/robustness.png, id=118, 460.3599pt x 344.36655pt>
 File: figures/robustness.png Graphic file (type png)
 <use figures/robustness.png>
-Package pdftex.def Info: figures/robustness.png  used on input line 291.
+Package pdftex.def Info: figures/robustness.png  used on input line 293.
 (pdftex.def)             Requested size: 252.0pt x 188.5089pt.
  [3 <./figures/learning_curves.png> <./figures/robustness.png>]
 <figures/interface.png, id=133, 1505.625pt x 903.375pt>
 File: figures/interface.png Graphic file (type png)
 <use figures/interface.png>
-Package pdftex.def Info: figures/interface.png  used on input line 348.
+Package pdftex.def Info: figures/interface.png  used on input line 350.
 (pdftex.def)             Requested size: 516.0pt x 309.61084pt.
- [4]
+ [4] [5 <./figures/interface.png (PNG copy)>]
 
 ** Conference Paper **
 Before submitting the final camera ready copy, remember to:
@@ -497,22 +497,24 @@ Before submitting the final camera ready copy, remember to:
  uses only Type 1 fonts and that every step in the generation
  process uses the appropriate paper size.
 
-[5 <./figures/interface.png (PNG copy)>] (./medkg_rl.aux)
+[6
+
+] (./medkg_rl.aux)
  ***********
 LaTeX2e <2023-11-01> patch level 1
 L3 programming layer <2024-01-22>
  ***********
 Package rerunfilecheck Info: File `medkg_rl.out' has not changed.
-(rerunfilecheck)             Checksum: 00FC449995C87970B98034DD44404C2C;1760.
+(rerunfilecheck)             Checksum: E5A663B0B9A9320FF59C164AF459E522;1760.
  ) 
 Here is how much of TeX's memory you used:
- 10673 strings out of 476182
- 165696 string characters out of 5795594
+ 10675 strings out of 476182
+ 165712 string characters out of 5795594
  1951975 words of memory out of 5000000
  32493 multiletter control sequences out of 15000+600000
  599961 words of font info for 116 fonts, out of 8000000 for 9000
  14 hyphenation exceptions out of 8191
- 75i,9n,79p,545b,575s stack positions out of 10000i,1000n,20000p,200000b,200000s
+ 75i,9n,79p,545b,582s stack positions out of 10000i,1000n,20000p,200000b,200000s
 </usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmex10.pfb></us
 r/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi10.pfb></usr/shar
 e/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi5.pfb></usr/share/texli
@@ -527,10 +529,10 @@ cm/cmsy9.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/symbols
 sr/share/texlive/texmf-dist/fonts/type1/urw/times/utmbi8a.pfb></usr/share/texli
 ve/texmf-dist/fonts/type1/urw/times/utmr8a.pfb></usr/share/texlive/texmf-dist/f
 onts/type1/urw/times/utmri8a.pfb>
-Output written on medkg_rl.pdf (5 pages, 599107 bytes).
+Output written on medkg_rl.pdf (6 pages, 597896 bytes).
 PDF statistics:
- 225 PDF objects out of 1000 (max. 8388607)
- 181 compressed objects within 2 object streams
- 43 named destinations out of 1000 (max. 500000)
+ 230 PDF objects out of 1000 (max. 8388607)
+ 185 compressed objects within 2 object streams
+ 45 named destinations out of 1000 (max. 500000)
  120 words of extra memory for PDF output out of 10000 (max. 10000000)
 
