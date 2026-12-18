@@ -118,6 +118,79 @@ def robustness_table(summary: dict) -> str:
     return "\n".join(lines)
 
 
+LABELS = {
+    "clean/control: medkg_rl vs dqn_nokg": ("Control rate", "MedKG-RL vs DQN without the KG"),
+    "clean/control: medkg_rl vs guideline": ("Control rate", "MedKG-RL vs the guideline rule"),
+    "clean/control: dqn_hard_all vs medkg_rl": ("Control rate", "All-hard KG vs MedKG-RL"),
+    "clean/unsafe: medkg_rl vs dqn_nokg": ("Unsafe presc.", "MedKG-RL vs DQN without the KG"),
+    "ablation/control: medkg_rl vs no_prior": ("Control rate", "MedKG-RL vs itself without the soft prior"),
+    "ablation/unsafe: medkg_rl vs no_shield": ("Unsafe presc.", "MedKG-RL vs itself without the shield"),
+    "bias80/control: medkg_rl vs dqn_hard_all": ("Control rate", "MedKG-RL vs all-hard KG, 80\\% lag"),
+    "bias80/control: medkg_rl vs dqn_soft_all": ("Control rate", "MedKG-RL vs all-soft KG, 80\\% lag"),
+    "bias80/unsafe: medkg_rl vs dqn_soft_all": ("Unsafe presc.", "MedKG-RL vs all-soft KG, 80\\% lag"),
+}
+
+
+def significance_table(sig: dict) -> str:
+    lines = [
+        "\\begin{table}[t]",
+        "\\centering",
+        "\\caption{Welch's unequal-variance $t$-test on per-seed means, two-sided. "
+        "Each seed is an independently trained agent scored on the same held-out cohort.}",
+        "\\label{tab:sig}",
+        "\\small",
+        "\\begin{tabular}{llrrr}",
+        "\\toprule",
+        "Measure & Comparison & $\\Delta$ & $t$ & $p$ \\\\",
+        "\\midrule",
+    ]
+    for key, (measure, label) in LABELS.items():
+        v = sig.get(key)
+        if not v:
+            continue
+        p_val = v["p"]
+        p_txt = "$<$0.001" if p_val < 0.001 else f"{p_val:.3f}".rstrip("0").rstrip(".")
+        lines.append(
+            f"{measure} & {label} & {v['diff']:+.3f} & {v['t']:.2f} & {p_txt} \\\\"
+        )
+    lines += ["\\bottomrule", "\\end{tabular}", "\\end{table}", ""]
+    return "\n".join(lines)
+
+
+def tau_table(rows: dict) -> str:
+    if not rows:
+        return "% threshold sensitivity not available\n"
+    taus = sorted(rows)
+    agents = ["dqn_nokg", "dqn_hard_all", "dqn_soft_all", "medkg_rl"]
+    names = {
+        "dqn_nokg": "DQN, no KG",
+        "dqn_hard_all": "DQN, all-hard KG",
+        "dqn_soft_all": "DQN, all-soft KG",
+        "medkg_rl": "\\textbf{MedKG-RL}",
+    }
+    lines = [
+        "\\begin{table}[t]",
+        "\\centering",
+        "\\caption{Sensitivity to $\\tau$, the shared-side-effect count above which an "
+        "interaction counts as major. $\\tau$ defines the split in the simulator and in the "
+        "agent's knowledge alike. Control rate, mean over 3 seeds.}",
+        "\\label{tab:tau}",
+        "\\small",
+        "\\begin{tabular}{l" + "r" * len(taus) + "}",
+        "\\toprule",
+        "Agent & " + " & ".join(f"$\\tau={t}$" for t in taus) + " \\\\",
+        "\\midrule",
+    ]
+    for ag in agents:
+        cells = [names[ag]]
+        for t in taus:
+            v = rows[t].get(ag)
+            cells.append("--" if v is None else f"{v:.3f}")
+        lines.append(" & ".join(cells) + " \\\\")
+    lines += ["\\bottomrule", "\\end{tabular}", "\\end{table}", ""]
+    return "\n".join(lines)
+
+
 def kg_table(stats: dict) -> str:
     rows = [
         ("Conditions", stats["conditions"]),
@@ -156,6 +229,29 @@ def main() -> None:
     (a.out / "main.tex").write_text(main_table(summary))
     (a.out / "robustness.tex").write_text(robustness_table(summary))
     (a.out / "kg.tex").write_text(kg_table(stats))
+
+    sig_path = a.results / "significance.json"
+    if sig_path.exists():
+        (a.out / "significance.tex").write_text(
+            significance_table(json.loads(sig_path.read_text()))
+        )
+
+    import statistics
+    from collections import defaultdict
+
+    tau: dict[int, dict[str, float]] = defaultdict(dict)
+    acc: dict[tuple, list[float]] = defaultdict(list)
+    for f in sorted(a.results.glob("runs_tau*.json")):
+        for r in json.loads(f.read_text()):
+            if r.get("ddi_threshold"):
+                acc[(r["ddi_threshold"], r["agent"])].append(r["metrics"]["control_rate"])
+    main = summary["main"]
+    for ag, row in main.items():
+        acc[(30, ag)] = [row["control_rate"]["mean"]]
+    for (t, ag), vals in acc.items():
+        tau[t][ag] = statistics.mean(vals)
+    if len(tau) > 1:
+        (a.out / "tau.tex").write_text(tau_table(dict(tau)))
     print("wrote tables to", a.out)
 
 

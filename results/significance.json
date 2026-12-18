@@ -1,0 +1,145 @@
+{
+  "clean/control: medkg_rl vs dqn_nokg": {
+    "mean_a": 0.58,
+    "mean_b": 0.392,
+    "diff": 0.188,
+    "t": 6.554,
+    "df": 7.9,
+    "p": 0.00019,
+    "cohen_d": 4.14,
+    "n_a": 5,
+    "n_b": 5
+  },
+  "clean/control: medkg_rl vs guideline": {
+    "mean_a": 0.58,
+    "mean_b": 0.3067,
+    "diff": 0.2733,
+    "t": 12.292,
+    "df": 4.6,
+    "p": 0.00011,
+    "cohen_d": 7.77,
+    "n_a": 5,
+    "n_b": 5
+  },
+  "clean/control: dqn_hard_all vs medkg_rl": {
+    "mean_a": 0.6673,
+    "mean_b": 0.58,
+    "diff": 0.0873,
+    "t": 3.832,
+    "df": 5.0,
+    "p": 0.012,
+    "cohen_d": 2.42,
+    "n_a": 5,
+    "n_b": 5
+  },
+  "clean/unsafe: medkg_rl vs dqn_nokg": {
+    "mean_a": 0.0173,
+    "mean_b": 0.1173,
+    "diff": -0.1,
+    "t": -6.629,
+    "df": 4.7,
+    "p": 0.0015,
+    "cohen_d": -4.19,
+    "n_a": 5,
+    "n_b": 5
+  },
+  "ablation/control: medkg_rl vs no_prior": {
+    "mean_a": 0.58,
+    "mean_b": 0.4853,
+    "diff": 0.0947,
+    "t": 3.174,
+    "df": 8.0,
+    "p": 0.013,
+    "cohen_d": 2.01,
+    "n_a": 5,
+    "n_b": 5
+  },
+  "ablation/unsafe: medkg_rl vs no_shield": {
+    "mean_a": 0.0173,
+    "mean_b": 0.1173,
+    "diff": -0.1,
+    "t": -5.582,
+    "df": 4.5,
+    "p": 0.0036,
+    "cohen_d": -3.53,
+    "n_a": 5,
+    "n_b": 5
+  },
+  "bias60/control: medkg_rl vs dqn_hard_all": {
+    "mean_a": 0.395,
+    "mean_b": 0.211,
+    "diff": 0.184,
+    "t": 5.435,
+    "df": 4.3,
+    "p": 0.0044,
+    "cohen_d": 3.44,
+    "n_a": 5,
+    "n_b": 5
+  },
+  "bias60/control: medkg_rl vs dqn_soft_all": {
+    "mean_a": 0.395,
+    "mean_b": 0.263,
+    "diff": 0.132,
+    "t": 3.84,
+    "df": 4.6,
+    "p": 0.014,
+    "cohen_d": 2.43,
+    "n_a": 5,
+    "n_b": 5
+  },
+  "bias60/unsafe: medkg_rl vs dqn_soft_all": {
+    "mean_a": 0.045,
+    "mean_b": 0.144,
+    "diff": -0.099,
+    "t": -2.557,
+    "df": 4.9,
+    "p": 0.052,
+    "cohen_d": -1.62,
+    "n_a": 5,
+    "n_b": 5
+  },
+  "bias80/control: medkg_rl vs dqn_hard_all": {
+    "mean_a": 0.371,
+    "mean_b": 0.016,
+    "diff": 0.355,
+    "t": 15.042,
+    "df": 4.1,
+    "p": 0.0001,
+    "cohen_d": 9.51,
+    "n_a": 5,
+    "n_b": 5
+  },
+  "bias80/control: medkg_rl vs dqn_soft_all": {
+    "mean_a": 0.371,
+    "mean_b": 0.284,
+    "diff": 0.087,
+    "t": 2.0,
+    "df": 6.8,
+    "p": 0.087,
+    "cohen_d": 1.26,
+    "n_a": 5,
+    "n_b": 5
+  },
+  "bias80/unsafe: medkg_rl vs dqn_soft_all": {
+    "mean_a": 0.039,
+    "mean_b": 0.146,
+    "diff": -0.107,
+    "t": -3.339,
+    "df": 6.0,
+    "p": 0.016,
+    "cohen_d": -2.11,
+    "n_a": 5,
+    "n_b": 5
+  },
+  "delete50/control: dqn_hard_all vs its clean run": {
+    "mean_a": 0.627,
+    "mean_b": 0.593,
+    "diff": 0.034,
+    "t": 1.273,
+    "df": 7.7,
+    "p": 0.24,
+    "cohen_d": 0.81,
+    "n_a": 5,
+    "n_b": 5
+  }
+}

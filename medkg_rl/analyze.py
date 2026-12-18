@@ -39,6 +39,11 @@ def load(results: pathlib.Path, prefix: str) -> list[dict]:
     return runs
 
 
+def main_runs(results: pathlib.Path) -> list[dict]:
+    """Runs on the default interaction threshold only, excluding the tau sweep."""
+    return [r for r in load(results, "runs") if not r.get("ddi_threshold")]
+
+
 def mean_sd(xs: list[float]) -> tuple[float, float]:
     return statistics.mean(xs), (statistics.stdev(xs) if len(xs) > 1 else 0.0)
 
@@ -129,7 +134,7 @@ def main() -> None:
     p.add_argument("--results", type=pathlib.Path, default=pathlib.Path("results"))
     a = p.parse_args()
 
-    runs = load(a.results, "runs")
+    runs = main_runs(a.results)
     rob = load(a.results, "robustness")
     summary = {
         "main": main_table(runs),

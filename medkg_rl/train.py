@@ -117,6 +117,8 @@ def main() -> None:
     p.add_argument("--tag", default="main")
     p.add_argument("--robust-agents", nargs="*", default=["dqn_hard_all", "dqn_soft_all", "medkg_rl"])
     p.add_argument("--robust-seeds", type=int, default=3)
+    p.add_argument("--seed-start", type=int, default=0)
+    p.add_argument("--ddi-threshold", type=int, default=None)
     p.add_argument("--robust-modes", nargs="*", default=["delete", "corrupt"])
     p.add_argument("--skip-main", action="store_true")
     a = p.parse_args()
@@ -124,16 +126,23 @@ def main() -> None:
     if a.quick:
         a.episodes, a.seeds, a.test_patients = 150, 1, 60
 
-    kg = MedicalKG.load(a.kg)
+    kg = (
+        MedicalKG.load(a.kg, ddi_major_threshold=a.ddi_threshold)
+        if a.ddi_threshold
+        else MedicalKG.load(a.kg)
+    )
     world = World(kg)
     test_cohort = make_cohort(world, a.test_patients, seed=99)
     a.out.mkdir(parents=True, exist_ok=True)
 
     runs = []
     for key in ([] if a.skip_main else a.agents):
-        for seed in range(a.seeds):
+        for seed in range(a.seed_start, a.seed_start + a.seeds):
             t0 = time.time()
             r = run_one(key, world, 0, test_cohort, a.episodes, seed)
+            if a.ddi_threshold:
+                r["ddi_threshold"] = a.ddi_threshold
+                r.pop("curve", None)
             runs.append(r)
             m = r["metrics"]
             print(
@@ -157,7 +166,7 @@ def main() -> None:
                 else:
                     damaged = kg.degrade(frac, mode=mode, seed=3)
                 for key in a.robust_agents:
-                    for seed in range(a.robust_seeds):
+                    for seed in range(a.seed_start, a.seed_start + a.robust_seeds):
                         r = run_one(
                             key, world, 0, test_cohort, a.episodes, seed, agent_kg=damaged
                         )

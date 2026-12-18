@@ -14,7 +14,7 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt  # noqa: E402
 
 from .agents import AGENTS  # noqa: E402
-from .analyze import load  # noqa: E402
+from .analyze import load, main_runs  # noqa: E402
 
 plt.rcParams.update(
     {
@@ -164,7 +164,7 @@ def main() -> None:
     a = p.parse_args()
     a.out.mkdir(parents=True, exist_ok=True)
 
-    runs = load(a.results, "runs")
+    runs = main_runs(a.results)
     rob = load(a.results, "robustness")
     summary = json.loads((a.results / "summary.json").read_text())
 
