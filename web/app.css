@@ -161,6 +161,7 @@ button.primary:disabled { background: #9db4e8; cursor: default; }
 .option .score { margin-left: auto; font-size: 12px; color: var(--muted); font-variant-numeric: tabular-nums; }
 .option ul { margin: 7px 0 0; padding-left: 17px; font-size: 13px; color: #333a46; }
 .option ul.risk li { color: var(--warn); }
+.option ul li.nokg { color: var(--muted); font-style: italic; }
 .option .se { margin-top: 6px; font-size: 12px; color: var(--muted); }
 .option button {
   margin-top: 9px;

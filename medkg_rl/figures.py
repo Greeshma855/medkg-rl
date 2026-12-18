@@ -110,17 +110,22 @@ def fig_robustness(rob: list[dict], out: pathlib.Path) -> None:
     grouped: dict[tuple, list[dict]] = defaultdict(list)
     for r in rob:
         grouped[(r["mode"], r["fraction"], r["agent"])].append(r["metrics"])
-    modes = sorted({k[0] for k in grouped})
-    fracs = sorted({k[1] for k in grouped})
+    order = ["delete", "corrupt", "bias"]
+    modes = [m for m in order if any(k[0] == m for k in grouped)]
     agents = [a for a in COLORS if any(k[2] == a for k in grouped)]
 
-    fig, axes = plt.subplots(2, len(modes), figsize=(6.8, 4.6), sharex=True)
-    titles = {"delete": "missing KG edges", "corrupt": "wrong KG edges"}
+    fig, axes = plt.subplots(2, len(modes), figsize=(7.2, 4.4), sharey="row")
+    titles = {
+        "delete": "(a) edges missing at random",
+        "corrupt": "(b) edges rewired at random",
+        "bias": "(c) the best therapies missing",
+    }
     for col, mode in enumerate(modes):
         for row, (metric, ylabel) in enumerate(
             [("control_rate", "patients controlled"), ("unsafe_actions", "unsafe prescriptions")]
         ):
             ax = axes[row][col] if len(modes) > 1 else axes[row]
+            fracs = sorted({k[1] for k in grouped if k[0] == mode})
             for key in agents:
                 ys, es = [], []
                 for f in fracs:

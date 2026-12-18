@@ -156,23 +156,43 @@ def recommend(session: str, k: int = 5) -> dict:
     if not allowed:
         return {"options": [], "blocked": kg.why_not(conds, env.regimen), "note": "No safe untried drug remains."}
 
+    prior = kg.prior_vector(conds)
     if _policy is not None:
         with torch.no_grad():
             q = _policy(torch.tensor(env.observe(), dtype=torch.float32).unsqueeze(0)).squeeze(0)
-        scores = {i: float(q[i]) for i in allowed}
+        # Score exactly as the trained policy acts: learned value plus the soft
+        # KG efficacy prior. Showing raw Q would not be what the agent does.
+        qvals = {i: float(q[i]) for i in allowed}
+        scores = {i: qvals[i] + _cfg.prior_alpha * prior[i] for i in allowed}
     else:
-        scores = {i: kg.efficacy_prior(env.drugs[i], conds) for i in allowed}
+        qvals = {i: 0.0 for i in allowed}
+        scores = {i: prior[i] for i in allowed}
 
     ranked = sorted(allowed, key=lambda i: scores[i], reverse=True)[:k]
     options = []
     for rank, i in enumerate(ranked, 1):
         drug = env.drugs[i]
         ex = kg.explain(drug, conds, env.regimen)
+        if not ex["supports"] or all(
+            s["path"][1] == "target" for s in ex["supports"]
+        ):
+            ex["supports"].insert(
+                0,
+                {
+                    "path": [drug],
+                    "text": (
+                        "No indication edge for this patient's conditions: "
+                        "proposed from the learned policy, not from the graph"
+                    ),
+                    "kind": "no_kg_support",
+                },
+            )
         ex.update(
             {
                 "rank": rank,
                 "score": round(scores[i], 3),
-                "efficacy_prior": round(kg.efficacy_prior(drug, conds), 3),
+                "q_value": round(qvals[i], 3),
+                "efficacy_prior": round(prior[i], 3),
                 "n_side_effects": len(kg.side_effects.get(drug, [])),
                 "minor_interactions": kg.minor_interactions(drug, env.regimen),
             }

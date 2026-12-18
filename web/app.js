@@ -13,7 +13,19 @@ const el = (tag, cls, text) => {
   return n;
 };
 
-const pretty = (s) => s.replace(/_/g, " ");
+const NAMES = {
+  copd: "COPD",
+  gerd: "GERD (reflux)",
+  type_2_diabetes: "Type 2 diabetes",
+  rheumatoid_arthritis: "Rheumatoid arthritis",
+  anxiety_disorder: "Anxiety disorder",
+  heart_failure: "Heart failure",
+};
+const pretty = (s) => {
+  if (NAMES[s]) return NAMES[s];
+  const t = s.replace(/_/g, " ");
+  return t.charAt(0).toUpperCase() + t.slice(1);
+};
 
 let state = { session: null, meta: null, threshold: 0.35 };
 
@@ -57,11 +69,13 @@ async function boot() {
     range.max = "1";
     range.step = "0.05";
     range.value = "0.7";
-    range.disabled = true;
+    range.hidden = true;
     range.oninput = () => (sev.textContent = Number(range.value).toFixed(2));
+    sev.hidden = true;
     cb.onchange = () => {
       row.classList.toggle("on", cb.checked);
-      range.disabled = !cb.checked;
+      range.hidden = !cb.checked;
+      sev.hidden = !cb.checked;
     };
     row.append(label, range);
     row.dataset.condition = c;
@@ -69,6 +83,20 @@ async function boot() {
   });
 
   document.getElementById("start").onclick = start;
+
+  // ?demo=hypertension,type_2_diabetes,depression starts a pathway on load
+  const demo = new URLSearchParams(location.search).get("demo");
+  if (demo) {
+    const wanted = new Set(demo.split(","));
+    document.querySelectorAll(".cond").forEach((row) => {
+      if (wanted.has(row.dataset.condition)) {
+        const cb = row.querySelector("input[type=checkbox]");
+        cb.checked = true;
+        cb.onchange();
+      }
+    });
+    await start();
+  }
 }
 
 async function start() {
@@ -174,12 +202,15 @@ async function loadOptions() {
     const card = el("div", "option" + (i === 0 ? " top" : ""));
     const head = el("div", "head");
     head.append(el("span", "rank", i === 0 ? "RECOMMENDED" : "#" + o.rank), el("span", "name", o.drug));
-    head.append(el("span", "score", `Q ${o.score} · KG prior ${o.efficacy_prior}`));
+    head.append(el("span", "score", `score ${o.score} = Q ${o.q_value} + prior ${o.efficacy_prior}`));
     card.append(head);
 
     if (o.supports.length) {
       const ul = el("ul");
-      o.supports.forEach((s) => ul.append(el("li", null, s.text)));
+      o.supports.forEach((s) => {
+        const li = el("li", s.kind === "no_kg_support" ? "nokg" : null, s.text);
+        ul.append(li);
+      });
       card.append(ul);
     }
     if (o.risks.length) {

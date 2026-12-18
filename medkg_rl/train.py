@@ -142,19 +142,32 @@ def main() -> None:
                 f"reward {m['true_reward']:.2f}  ({time.time() - t0:.0f}s)",
                 flush=True,
             )
-    (a.out / f"runs_{a.tag}.json").write_text(json.dumps(runs))
+    if not a.skip_main:
+        (a.out / f"runs_{a.tag}.json").write_text(json.dumps(runs))
 
     if a.robustness:
         rob = []
         for mode in a.robust_modes:
-            for frac in (0.0, 0.15, 0.3, 0.5):
-                damaged = kg if frac == 0 else kg.degrade(frac, mode=mode, seed=3)
+            fracs = (0.0, 0.3, 0.6, 0.8) if mode == "bias" else (0.0, 0.15, 0.3, 0.5)
+            for frac in fracs:
+                if frac == 0:
+                    damaged = kg
+                elif mode == "bias":
+                    damaged = kg.degrade_biased(world.efficacy, frac, seed=3)
+                else:
+                    damaged = kg.degrade(frac, mode=mode, seed=3)
                 for key in a.robust_agents:
                     for seed in range(a.robust_seeds):
                         r = run_one(
                             key, world, 0, test_cohort, a.episodes, seed, agent_kg=damaged
                         )
-                        r.update({"mode": mode, "fraction": frac})
+                        r.update(
+                            {
+                                "mode": mode,
+                                "fraction": frac,
+                                "kg_coverage": round(damaged.coverage(world.efficacy), 3),
+                            }
+                        )
                         r.pop("curve", None)
                         rob.append(r)
                         m = r["metrics"]

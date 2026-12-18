@@ -79,32 +79,42 @@ def robustness_table(summary: dict) -> str:
     rob = summary.get("robustness", {})
     if not rob:
         return "% robustness results not available\n"
-    modes = ["delete", "corrupt"]
-    fracs = sorted({float(k.split("_")[1]) for k in rob})
     agents = ["dqn_hard_all", "dqn_soft_all", "medkg_rl"]
+    modes = [
+        ("delete", "Edges missing at random"),
+        ("corrupt", "Edges rewired at random"),
+        ("bias", "Effective therapies missing"),
+    ]
     lines = [
-        "\\begin{table}[t]",
+        "\\begin{table*}[t]",
         "\\centering",
-        "\\caption{Control rate when the agent's knowledge graph is damaged while "
+        "\\caption{Control rate (higher is better) and unsafe prescriptions per "
+        "patient (lower is better) as the agent's knowledge graph is damaged while "
         "the simulated world keeps the truth. Mean over 3 seeds.}",
         "\\label{tab:robust}",
         "\\small",
-        "\\begin{tabular}{ll" + "r" * len(fracs) + "}",
+        "\\begin{tabular}{llrrrrrr}",
         "\\toprule",
-        "Damage & Agent & " + " & ".join(f"{int(f * 100)}\\%" for f in fracs) + " \\\\",
+        " & & \\multicolumn{2}{c}{DQN, all-hard KG} & \\multicolumn{2}{c}{DQN, all-soft KG}"
+        " & \\multicolumn{2}{c}{\\textbf{MedKG-RL}} \\\\",
+        "\\cmidrule(lr){3-4}\\cmidrule(lr){5-6}\\cmidrule(lr){7-8}",
+        "Damage & Level & Control & Unsafe & Control & Unsafe & Control & Unsafe \\\\",
         "\\midrule",
     ]
-    for mode in modes:
-        label = {"delete": "Missing edges", "corrupt": "Wrong edges"}[mode]
-        for i, a in enumerate(agents):
-            cells = [label if i == 0 else "", SHORT.get(a, a)]
-            for f in fracs:
-                v = rob.get(f"{mode}_{f}", {}).get(a, {}).get("control_rate")
-                cells.append("--" if v is None else f"{v:.3f}")
+    for mi, (mode, label) in enumerate(modes):
+        fracs = sorted(
+            {float(k.split("_")[1]) for k in rob if k.rsplit("_", 1)[0] == mode}
+        )
+        for i, f in enumerate(fracs):
+            cells = [label if i == 0 else "", f"{int(f * 100)}\\%"]
+            for a in agents:
+                m = rob.get(f"{mode}_{f}", {}).get(a, {})
+                cells.append("--" if not m else f"{m['control_rate']:.3f}")
+                cells.append("--" if not m else f"{m['unsafe_actions']:.3f}")
             lines.append(" & ".join(cells) + " \\\\")
-        if mode != modes[-1]:
+        if mi < len(modes) - 1:
             lines.append("\\midrule")
-    lines += ["\\bottomrule", "\\end{tabular}", "\\end{table}", ""]
+    lines += ["\\bottomrule", "\\end{tabular}", "\\end{table*}", ""]
     return "\n".join(lines)
 
 

@@ -1,1 +1,28 @@
-% robustness results not available
+\begin{table*}[t]
+\centering
+\caption{Control rate (higher is better) and unsafe prescriptions per patient (lower is better) as the agent's knowledge graph is damaged while the simulated world keeps the truth. Mean over 3 seeds.}
+\label{tab:robust}
+\small
+\begin{tabular}{llrrrrrr}
+\toprule
+ & & \multicolumn{2}{c}{DQN, all-hard KG} & \multicolumn{2}{c}{DQN, all-soft KG} & \multicolumn{2}{c}{\textbf{MedKG-RL}} \\
+\cmidrule(lr){3-4}\cmidrule(lr){5-6}\cmidrule(lr){7-8}
+Damage & Level & Control & Unsafe & Control & Unsafe & Control & Unsafe \\
+\midrule
+Edges missing at random & 0\% & 0.593 & 0.042 & 0.387 & 0.227 & 0.515 & 0.055 \\
+ & 15\% & 0.602 & 0.138 & 0.535 & 0.145 & 0.497 & 0.160 \\
+ & 30\% & 0.610 & 0.143 & 0.450 & 0.138 & 0.505 & 0.128 \\
+ & 50\% & 0.647 & 0.070 & 0.443 & 0.165 & 0.467 & 0.192 \\
+\midrule
+Edges rewired at random & 0\% & 0.550 & 0.057 & 0.497 & 0.283 & 0.563 & 0.025 \\
+ & 15\% & 0.547 & 0.110 & 0.450 & 0.108 & 0.485 & 0.082 \\
+ & 30\% & 0.518 & 0.128 & 0.442 & 0.125 & 0.405 & 0.197 \\
+ & 50\% & 0.488 & 0.140 & 0.430 & 0.140 & 0.365 & 0.168 \\
+\midrule
+Effective therapies missing & 0\% & 0.565 & 0.038 & 0.530 & 0.188 & 0.480 & 0.025 \\
+ & 30\% & 0.438 & 0.038 & 0.395 & 0.145 & 0.335 & 0.078 \\
+ & 60\% & 0.208 & 0.013 & 0.263 & 0.148 & 0.345 & 0.058 \\
+ & 80\% & 0.015 & 0.022 & 0.233 & 0.148 & 0.372 & 0.045 \\
+\bottomrule
+\end{tabular}
+\end{table*}

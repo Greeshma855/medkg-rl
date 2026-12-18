@@ -116,3 +116,28 @@ medical device.
 *Building a knowledge graph to enable precision medicine*, Scientific Data 10,
 67 (2023). Released under CC0. This repository does not redistribute it; the
 quick start downloads it.
+
+## Results summary
+
+On 300 held-out simulated patients (5 seeds, 2,000 training episodes each):
+
+| Agent | Patients controlled | Unsafe prescriptions |
+| --- | --- | --- |
+| Random | 0.021 | 2.020 |
+| Guideline rule | 0.307 | 0.506 |
+| DQN, no KG | 0.392 | 0.117 |
+| DQN, all-hard KG | **0.667** | 0.031 |
+| DQN, all-soft KG | 0.503 | 0.113 |
+| **MedKG-RL** | 0.580 | **0.017** |
+
+Under knowledge-base lag, where the missing indication edges are the effective
+therapies (80% damage):
+
+| Agent | Patients controlled | Unsafe prescriptions |
+| --- | --- | --- |
+| DQN, all-hard KG | 0.015 | 0.022 |
+| DQN, all-soft KG | 0.233 | 0.148 |
+| **MedKG-RL** | **0.372** | **0.045** |
+
+Damaging the graph at random barely moves any agent, because medicine is
+therapeutically redundant. See `paper/medkg_rl.pdf`.

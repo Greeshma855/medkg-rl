@@ -291,6 +291,45 @@ class MedicalKG:
             ddi_major_threshold=self.ddi_major_threshold,
         )
 
+    def degrade_biased(
+        self, efficacy: dict, fraction: float, seed: int = 0
+    ) -> "MedicalKG":
+        """Delete the indication edges that point at the most effective drugs.
+
+        Real knowledge bases lag practice: the therapies they are most likely
+        to be missing are the newer, more effective ones, not a random sample.
+        This damage mode removes, for each condition, the ``fraction`` of its
+        indicated drugs with the highest true efficacy. Safety edges are left
+        intact so that the efficacy channel is isolated.
+        """
+        rng = random.Random(seed)
+        new_ind: dict[str, set[str]] = {}
+        for c, ds in self.indications.items():
+            ranked = sorted(ds, key=lambda d: (-efficacy.get((d, c), 0.0), d))
+            n_drop = int(round(fraction * len(ranked)))
+            new_ind[c] = set(ranked[n_drop:])
+        return MedicalKG(
+            conditions=list(self.conditions),
+            drugs=list(self.drugs),
+            indications=new_ind,
+            off_label={c: set(v) for c, v in self.off_label.items()},
+            contraindications={c: set(v) for c, v in self.contraindications.items()},
+            ddi_major=set(self.ddi_major),
+            ddi_minor=set(self.ddi_minor),
+            side_effects=self.side_effects,
+            targets=self.targets,
+            phenotypes=self.phenotypes,
+            ddi_major_threshold=self.ddi_major_threshold,
+        )
+
+    def coverage(self, efficacy: dict, threshold: float = 0.2) -> float:
+        """Share of conditions whose KG candidate set still holds an effective drug."""
+        ok = 0
+        for c in self.conditions:
+            if any(efficacy.get((d, c), 0.0) >= threshold for d in self.indications.get(c, set())):
+                ok += 1
+        return ok / len(self.conditions)
+
     def stats(self) -> dict:
         return {
             "conditions": len(self.conditions),
