@@ -1,0 +1,7 @@
+venv/
+__pycache__/
+*.pyc
+data/primekg/
+data/policy.pt
+logs/
+.pytest_cache/

@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MedKG-RL — Explainable Treatment Pathway Discovery</title>
+<link rel="stylesheet" href="/static/app.css">
+</head>
+<body>
+<header>
+  <div class="brand">
+    <span class="logo">MedKG&#8209;RL</span>
+    <span class="tag">Knowledge-graph-constrained reinforcement learning for treatment pathways</span>
+  </div>
+  <div id="kgstats" class="kgstats"></div>
+</header>
+
+<main>
+  <section class="panel intake">
+    <h2>1 · Patient</h2>
+    <p class="hint">Select the active conditions and set the severity of each.</p>
+    <div id="conditions" class="conditions"></div>
+    <button id="start" class="primary">Start pathway</button>
+    <div id="intake-error" class="error"></div>
+  </section>
+
+  <section class="panel pathway">
+    <h2>2 · Treatment pathway</h2>
+    <div id="state" class="state empty">No active patient.</div>
+    <div id="severity" class="severity"></div>
+    <ol id="timeline" class="timeline"></ol>
+  </section>
+
+  <section class="panel advice">
+    <h2>3 · Recommendation and evidence</h2>
+    <div id="options" class="options empty">Start a pathway to see recommendations.</div>
+    <details id="blockedbox" class="blocked" hidden>
+      <summary>Ruled out by the knowledge graph (<span id="blockedcount">0</span>)</summary>
+      <ul id="blocked"></ul>
+    </details>
+  </section>
+</main>
+
+<footer>
+  <span id="policy"></span>
+  <span class="disclaimer">Research prototype on simulated patients. Not for clinical use.</span>
+</footer>
+
+<script src="/static/app.js"></script>
+</body>
+</html>

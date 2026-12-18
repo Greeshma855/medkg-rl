@@ -1,0 +1,25 @@
+{
+  "conditions": 12,
+  "drugs": 462,
+  "indication_edges": 553,
+  "off_label_edges": 30,
+  "contraindication_edges": 464,
+  "ddi_pairs": 53088,
+  "side_effect_edges": 19039,
+  "target_edges": 1843,
+  "missing_disease_nodes": [],
+  "drugs_per_condition": {
+    "anxiety_disorder": 57,
+    "asthma": 45,
+    "copd": 37,
+    "depression": 24,
+    "epilepsy": 23,
+    "gerd": 25,
+    "heart_failure": 24,
+    "hypertension": 103,
+    "osteoarthritis": 62,
+    "osteoporosis": 32,
+    "rheumatoid_arthritis": 68,
+    "type_2_diabetes": 53
+  }
+}
