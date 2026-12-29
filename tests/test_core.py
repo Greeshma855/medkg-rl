@@ -119,3 +119,33 @@ def test_patient_hidden_factors_vary(world: World) -> None:
     sens = [p.sensitivity[world.kg.drugs[0]] for p in cohort]
     assert max(sens) - min(sens) > 0.2
     assert len({p.frailty for p in cohort}) > 1
+
+
+def test_world_and_damage_do_not_depend_on_hash_seed() -> None:
+    """Every agent must be scored in the same world, whichever process runs it."""
+    import os
+    import subprocess
+    import sys
+
+    code = (
+        "import hashlib\n"
+        "from medkg_rl.kg import MedicalKG\n"
+        "from medkg_rl.env import World\n"
+        f"k = MedicalKG.load({str(KG_PATH)!r}); w = World(k)\n"
+        "ds = [k.degrade(0.5, mode=m, seed=3) for m in ('delete', 'corrupt')]\n"
+        "blob = [sorted(w.contra), sorted(w.efficacy.items())]\n"
+        "for d in ds:\n"
+        "    blob += [sorted((c, sorted(v)) for c, v in d.indications.items()),\n"
+        "             sorted((c, sorted(v)) for c, v in d.contraindications.items()),\n"
+        "             sorted(d.ddi_major), sorted(d.ddi_minor)]\n"
+        "print(hashlib.md5(repr(blob).encode()).hexdigest())\n"
+    )
+    root = str(pathlib.Path(__file__).resolve().parent.parent)
+    seen = {
+        subprocess.run(
+            [sys.executable, "-c", code], cwd=root, capture_output=True, text=True,
+            check=True, env={**os.environ, "PYTHONHASHSEED": h},
+        ).stdout
+        for h in ("1", "2", "3")
+    }
+    assert len(seen) == 1

@@ -1,16 +1,17 @@
 \begin{table}[t]
 \centering
-\caption{Sensitivity to $\tau$, the shared-side-effect count above which an interaction counts as major. $\tau$ defines the split in the simulator and in the agent's knowledge alike. Control rate, mean over 3 seeds.}
+\caption{Sensitivity to $\tau$, the shared-side-effect count above which an interaction counts as major. $\tau$ defines the split in the simulator and in the agent's knowledge alike. Control rate, mean over 5 seeds, 1,200 episodes, 200 patients.}
 \label{tab:tau}
 \small
+\setlength{\tabcolsep}{8pt}
 \begin{tabular}{lrrr}
 \toprule
 Agent & $\tau=15$ & $\tau=30$ & $\tau=50$ \\
 \midrule
-DQN, no KG & 0.408 & 0.392 & 0.285 \\
-DQN, all-hard KG & 0.548 & 0.667 & 0.542 \\
-DQN, all-soft KG & 0.392 & 0.503 & 0.392 \\
-\textbf{MedKG-RL} & 0.528 & 0.580 & 0.532 \\
+DQN, no KG & 0.340 & 0.405 & 0.341 \\
+DQN, all-hard KG & 0.622 & 0.584 & 0.608 \\
+DQN, all-soft KG & 0.396 & 0.461 & 0.487 \\
+\textbf{MedKG-RL} & 0.552 & 0.534 & 0.529 \\
 \bottomrule
 \end{tabular}
 \end{table}

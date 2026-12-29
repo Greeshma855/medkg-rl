@@ -260,7 +260,7 @@ class MedicalKG:
             out: dict[str, set[str]] = {}
             for c, ds in m.items():
                 kept = set()
-                for d in ds:
+                for d in sorted(ds):  # fixed order, so damage is reproducible
                     if rng.random() >= fraction:
                         kept.add(d)
                     elif mode == "corrupt":
@@ -270,7 +270,7 @@ class MedicalKG:
 
         def damage_pairs(ps: set[tuple[str, str]]) -> set[tuple[str, str]]:
             out = set()
-            for p in ps:
+            for p in sorted(ps):
                 if rng.random() >= fraction:
                     out.add(p)
                 elif mode == "corrupt":

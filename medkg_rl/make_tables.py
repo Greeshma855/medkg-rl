@@ -11,10 +11,8 @@ from .analyze import ORDER
 ROWS = [
     ("control_rate", "Control rate", 3, True),
     ("conditions_controlled", "Conditions controlled", 3, True),
-    ("severity_reduction", "Severity reduction", 3, True),
     ("adverse_events", "Adverse events", 2, False),
     ("unsafe_actions", "Unsafe prescriptions", 3, False),
-    ("stages", "Stages used", 2, False),
     ("true_reward", "Return", 2, True),
 ]
 
@@ -40,17 +38,18 @@ def main_table(summary: dict) -> str:
 
     head = " & ".join(["Agent"] + [lbl for _, lbl, _, _ in ROWS])
     lines = [
-        "\\begin{table*}[t]",
+        "\\begin{table}[t]",
         "\\centering",
         "\\caption{Held-out performance on 300 simulated multi-morbid patients, "
         "mean $\\pm$ s.d. over 5 seeds. Arrows give the preferred direction. "
         "Best value in each column is bold.}",
         "\\label{tab:main}",
-        "\\small",
+        "\\scriptsize",
+        "\\setlength{\\tabcolsep}{3pt}",
         "\\begin{tabular}{l" + "r" * len(ROWS) + "}",
         "\\toprule",
-        head.replace("Control rate", "Control rate $\\uparrow$")
-        .replace("Conditions controlled", "Cond.\\ controlled $\\uparrow$")
+        head.replace("Control rate", "Control $\\uparrow$")
+        .replace("Conditions controlled", "Cond.\\ contr.\\ $\\uparrow$")
         .replace("Severity reduction", "Severity red.\\ $\\uparrow$")
         .replace("Adverse events", "Adverse ev.\\ $\\downarrow$")
         .replace("Unsafe prescriptions", "Unsafe presc.\\ $\\downarrow$")
@@ -61,7 +60,7 @@ def main_table(summary: dict) -> str:
     ]
     for k in keys:
         if k == "medkg_rl_no_prior":
-            lines.append("\\midrule\n\\multicolumn{8}{l}{\\emph{Ablations of MedKG-RL}} \\\\")
+            lines.append("\\midrule\n\\multicolumn{6}{l}{\\emph{Ablations of MedKG-RL}} \\\\")
         cells = [SHORT.get(k, k)]
         for metric, _, dp, _ in ROWS:
             m = main[k][metric]["mean"]
@@ -71,7 +70,7 @@ def main_table(summary: dict) -> str:
                 cell = "\\textbf{" + cell + "}"
             cells.append(cell)
         lines.append(" & ".join(cells) + " \\\\")
-    lines += ["\\bottomrule", "\\end{tabular}", "\\end{table*}", ""]
+    lines += ["\\bottomrule", "\\end{tabular}", "\\end{table}", ""]
     return "\n".join(lines)
 
 
@@ -81,18 +80,21 @@ def robustness_table(summary: dict) -> str:
         return "% robustness results not available\n"
     agents = ["dqn_hard_all", "dqn_soft_all", "medkg_rl"]
     modes = [
-        ("delete", "Edges missing at random"),
-        ("corrupt", "Edges rewired at random"),
-        ("bias", "Effective therapies missing"),
+        ("clean", "None"),
+        ("delete", "Random deletion"),
+        ("corrupt", "Random rewiring"),
+        ("bias", "Best drugs missing"),
     ]
     lines = [
-        "\\begin{table*}[t]",
+        "\\begin{table}[t]",
         "\\centering",
         "\\caption{Control rate (higher is better) and unsafe prescriptions per "
         "patient (lower is better) as the agent's knowledge graph is damaged while "
-        "the simulated world keeps the truth. Mean over 3 seeds.}",
+        "the simulated world keeps the truth. Mean over 5 seeds; every agent is trained for 1,200 "
+        "episodes and tested on 200 patients.}",
         "\\label{tab:robust}",
-        "\\small",
+        "\\footnotesize",
+        "\\setlength{\\tabcolsep}{4pt}",
         "\\begin{tabular}{llrrrrrr}",
         "\\toprule",
         " & & \\multicolumn{2}{c}{DQN, all-hard KG} & \\multicolumn{2}{c}{DQN, all-soft KG}"
@@ -114,7 +116,7 @@ def robustness_table(summary: dict) -> str:
             lines.append(" & ".join(cells) + " \\\\")
         if mi < len(modes) - 1:
             lines.append("\\midrule")
-    lines += ["\\bottomrule", "\\end{tabular}", "\\end{table*}", ""]
+    lines += ["\\bottomrule", "\\end{tabular}", "\\end{table}", ""]
     return "\n".join(lines)
 
 
@@ -125,7 +127,10 @@ LABELS = {
     "clean/unsafe: medkg_rl vs dqn_nokg": ("Unsafe presc.", "MedKG-RL vs DQN without the KG"),
     "ablation/control: medkg_rl vs no_prior": ("Control rate", "MedKG-RL vs itself without the soft prior"),
     "ablation/unsafe: medkg_rl vs no_shield": ("Unsafe presc.", "MedKG-RL vs itself without the shield"),
+    "bias30/control: medkg_rl vs dqn_hard_all": ("Control rate", "MedKG-RL vs all-hard KG, 30\\% lag"),
+    "bias60/control: medkg_rl vs dqn_hard_all": ("Control rate", "MedKG-RL vs all-hard KG, 60\\% lag"),
     "bias80/control: medkg_rl vs dqn_hard_all": ("Control rate", "MedKG-RL vs all-hard KG, 80\\% lag"),
+    "bias80/control: medkg_rl vs dqn_nokg": ("Control rate", "MedKG-RL vs DQN without the KG, 80\\% lag"),
     "bias80/control: medkg_rl vs dqn_soft_all": ("Control rate", "MedKG-RL vs all-soft KG, 80\\% lag"),
     "bias80/unsafe: medkg_rl vs dqn_soft_all": ("Unsafe presc.", "MedKG-RL vs all-soft KG, 80\\% lag"),
 }
@@ -136,9 +141,9 @@ def significance_table(sig: dict) -> str:
         "\\begin{table}[t]",
         "\\centering",
         "\\caption{Welch's unequal-variance $t$-test on per-seed means, two-sided. "
-        "Each seed is an independently trained agent scored on the same held-out cohort.}",
+        "Each seed is an independently trained agent scored on the same held-out cohort. Lag is the share of the most effective therapies missing from the graph.}",
         "\\label{tab:sig}",
-        "\\small",
+        "\\footnotesize",
         "\\begin{tabular}{llrrr}",
         "\\toprule",
         "Measure & Comparison & $\\Delta$ & $t$ & $p$ \\\\",
@@ -173,9 +178,10 @@ def tau_table(rows: dict) -> str:
         "\\centering",
         "\\caption{Sensitivity to $\\tau$, the shared-side-effect count above which an "
         "interaction counts as major. $\\tau$ defines the split in the simulator and in the "
-        "agent's knowledge alike. Control rate, mean over 3 seeds.}",
+        "agent's knowledge alike. Control rate, mean over 5 seeds, 1,200 episodes, 200 patients.}",
         "\\label{tab:tau}",
         "\\small",
+        "\\setlength{\\tabcolsep}{8pt}",
         "\\begin{tabular}{l" + "r" * len(taus) + "}",
         "\\toprule",
         "Agent & " + " & ".join(f"$\\tau={t}$" for t in taus) + " \\\\",
@@ -245,9 +251,9 @@ def main() -> None:
         for r in json.loads(f.read_text()):
             if r.get("ddi_threshold"):
                 acc[(r["ddi_threshold"], r["agent"])].append(r["metrics"]["control_rate"])
-    main = summary["main"]
-    for ag, row in main.items():
-        acc[(30, ag)] = [row["control_rate"]["mean"]]
+    # tau = 30 is the undamaged condition of the robustness study (same budget)
+    for ag, row in summary["robustness"]["clean_0.0"].items():
+        acc[(30, ag)] = [row["control_rate"]]
     for (t, ag), vals in acc.items():
         tau[t][ag] = statistics.mean(vals)
     if len(tau) > 1:

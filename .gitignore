@@ -5,3 +5,6 @@ data/primekg/
 data/policy.pt
 logs/
 .pytest_cache/
+paper/*.aux
+paper/*.log
+paper/*.out
