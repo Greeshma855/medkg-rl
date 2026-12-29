@@ -39,9 +39,10 @@ curl -L -o data/primekg/kg.csv https://dataverse.harvard.edu/api/access/datafile
 python -m medkg_rl.build_kg --primekg data/primekg/kg.csv --out data/kg
 
 # 3. reproduce the experiments (CPU only)
-python -m medkg_rl.train --episodes 2000 --seeds 5 --test-patients 300
-python -m medkg_rl.train --skip-main --robustness --episodes 1200 --test-patients 200
+python -m medkg_rl.run_all --workers 4        # about 40 minutes on 4 cores
 python -m medkg_rl.analyze
+python -m medkg_rl.stats
+python -m medkg_rl.make_tables
 python -m medkg_rl.figures
 
 # 4. train a policy and run the web application
@@ -123,21 +124,23 @@ On 300 held-out simulated patients (5 seeds, 2,000 training episodes each):
 
 | Agent | Patients controlled | Unsafe prescriptions |
 | --- | --- | --- |
-| Random | 0.021 | 2.020 |
-| Guideline rule | 0.307 | 0.506 |
-| DQN, no KG | 0.392 | 0.117 |
-| DQN, all-hard KG | **0.667** | 0.031 |
-| DQN, all-soft KG | 0.503 | 0.113 |
-| **MedKG-RL** | 0.580 | **0.017** |
+| Random | 0.021 | 2.003 |
+| Guideline rule | 0.307 | 0.517 |
+| DQN, no KG | 0.469 | 0.107 |
+| DQN, all-hard KG | **0.669** | 0.022 |
+| DQN, all-soft KG | 0.583 | 0.067 |
+| **MedKG-RL** | 0.630 | **0.021** |
 
-Under knowledge-base lag, where the missing indication edges are the effective
-therapies (80% damage):
+When the most effective 80% of therapies are missing from the graph (5 seeds,
+1,200 episodes, 200 patients):
 
 | Agent | Patients controlled | Unsafe prescriptions |
 | --- | --- | --- |
-| DQN, all-hard KG | 0.015 | 0.022 |
-| DQN, all-soft KG | 0.233 | 0.148 |
-| **MedKG-RL** | **0.372** | **0.045** |
+| DQN, no KG (unaffected) | **0.405** | 0.144 |
+| DQN, all-hard KG | 0.019 | 0.036 |
+| DQN, all-soft KG | 0.300 | 0.121 |
+| **MedKG-RL** | 0.341 | **0.029** |
 
-Damaging the graph at random barely moves any agent, because medicine is
-therapeutically redundant. See `paper/medkg_rl.pdf`.
+Random deletion does not hurt hard masking, and MedKG-RL has no advantage there.
+Random damage to the safety edges makes the shield less effective. See
+`paper/medkg_rl.pdf`; `paper/anonymous.tex` builds the version for blind review.

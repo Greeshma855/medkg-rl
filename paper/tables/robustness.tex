@@ -1,28 +1,28 @@
-\begin{table*}[t]
+\begin{table}[t]
 \centering
-\caption{Control rate (higher is better) and unsafe prescriptions per patient (lower is better) as the agent's knowledge graph is damaged while the simulated world keeps the truth. Mean over 3 seeds.}
+\caption{Control rate (higher is better) and unsafe prescriptions per patient (lower is better) as the agent's knowledge graph is damaged while the simulated world keeps the truth. Mean over 5 seeds; every agent is trained for 1,200 episodes and tested on 200 patients.}
 \label{tab:robust}
-\small
+\footnotesize
+\setlength{\tabcolsep}{4pt}
 \begin{tabular}{llrrrrrr}
 \toprule
  & & \multicolumn{2}{c}{DQN, all-hard KG} & \multicolumn{2}{c}{DQN, all-soft KG} & \multicolumn{2}{c}{\textbf{MedKG-RL}} \\
 \cmidrule(lr){3-4}\cmidrule(lr){5-6}\cmidrule(lr){7-8}
 Damage & Level & Control & Unsafe & Control & Unsafe & Control & Unsafe \\
 \midrule
-Edges missing at random & 0\% & 0.593 & 0.045 & 0.369 & 0.225 & 0.484 & 0.044 \\
- & 15\% & 0.600 & 0.122 & 0.477 & 0.198 & 0.489 & 0.142 \\
- & 30\% & 0.607 & 0.128 & 0.463 & 0.155 & 0.459 & 0.142 \\
- & 50\% & 0.627 & 0.084 & 0.412 & 0.179 & 0.455 & 0.164 \\
+None & 0\% & 0.584 & 0.053 & 0.461 & 0.145 & 0.534 & 0.041 \\
 \midrule
-Edges rewired at random & 0\% & 0.538 & 0.083 & 0.419 & 0.245 & 0.555 & 0.037 \\
- & 15\% & 0.571 & 0.118 & 0.451 & 0.123 & 0.500 & 0.082 \\
- & 30\% & 0.552 & 0.117 & 0.405 & 0.147 & 0.438 & 0.168 \\
- & 50\% & 0.519 & 0.143 & 0.419 & 0.172 & 0.370 & 0.162 \\
+Random deletion & 15\% & 0.613 & 0.074 & 0.463 & 0.186 & 0.533 & 0.096 \\
+ & 30\% & 0.612 & 0.106 & 0.455 & 0.148 & 0.487 & 0.131 \\
+ & 50\% & 0.668 & 0.133 & 0.424 & 0.165 & 0.465 & 0.177 \\
 \midrule
-Effective therapies missing & 0\% & 0.570 & 0.081 & 0.491 & 0.195 & 0.483 & 0.026 \\
- & 30\% & 0.441 & 0.033 & 0.383 & 0.128 & 0.375 & 0.064 \\
- & 60\% & 0.211 & 0.016 & 0.263 & 0.144 & 0.395 & 0.045 \\
- & 80\% & 0.016 & 0.024 & 0.284 & 0.146 & 0.371 & 0.039 \\
+Random rewiring & 15\% & 0.595 & 0.086 & 0.435 & 0.146 & 0.558 & 0.082 \\
+ & 30\% & 0.532 & 0.126 & 0.440 & 0.185 & 0.432 & 0.131 \\
+ & 50\% & 0.508 & 0.095 & 0.300 & 0.247 & 0.455 & 0.161 \\
+\midrule
+Best drugs missing & 30\% & 0.488 & 0.025 & 0.324 & 0.161 & 0.412 & 0.032 \\
+ & 60\% & 0.230 & 0.016 & 0.272 & 0.170 & 0.342 & 0.047 \\
+ & 80\% & 0.019 & 0.036 & 0.300 & 0.121 & 0.341 & 0.029 \\
 \bottomrule
 \end{tabular}
-\end{table*}
+\end{table}

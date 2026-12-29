@@ -83,7 +83,7 @@ def main() -> None:
     add("ablation/unsafe: medkg_rl vs no_shield",
         m["medkg_rl"]["unsafe_actions"], m["medkg_rl_no_shield"]["unsafe_actions"])
 
-    for frac in (0.6, 0.8):
+    for frac in (0.3, 0.6, 0.8):
         key = ("bias", frac)
         add(f"bias{int(frac * 100)}/control: medkg_rl vs dqn_hard_all",
             rob_by[(*key, "medkg_rl")]["control_rate"],
@@ -94,9 +94,12 @@ def main() -> None:
         add(f"bias{int(frac * 100)}/unsafe: medkg_rl vs dqn_soft_all",
             rob_by[(*key, "medkg_rl")]["unsafe_actions"],
             rob_by[(*key, "dqn_soft_all")]["unsafe_actions"])
-    add("delete50/control: dqn_hard_all vs its clean run",
-        rob_by[("delete", 0.5, "dqn_hard_all")]["control_rate"],
-        rob_by[("delete", 0.0, "dqn_hard_all")]["control_rate"])
+    nokg = rob_by[("clean", 0.0, "dqn_nokg")]["control_rate"]
+    add("bias80/control: medkg_rl vs dqn_nokg", rob_by[("bias", 0.8, "medkg_rl")]["control_rate"], nokg)
+    for mode in ("delete", "corrupt"):
+        for ag in ("dqn_hard_all", "medkg_rl"):
+            add(f"{mode}50/control: {ag} vs its clean run",
+                rob_by[(mode, 0.5, ag)]["control_rate"], rob_by[("clean", 0.0, ag)]["control_rate"])
 
     (a.results / "significance.json").write_text(json.dumps(out, indent=2))
     for k, v in out.items():

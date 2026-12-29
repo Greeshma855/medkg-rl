@@ -64,7 +64,8 @@ class World:
                 if val > 0:
                     self.efficacy[(d, c)] = val
 
-            for d in self.kg.contraindications.get(c, set()):
+            # sorted: set order varies between processes and would change the world
+            for d in sorted(self.kg.contraindications.get(c, set())):
                 if rng.random() < P_KG_CONTRA_TRUE:
                     self.contra.add((d, c))
             for d in self.kg.drugs:

@@ -8,28 +8,28 @@
         "sd": 0.008
       },
       "conditions_controlled": {
-        "mean": 0.1792,
-        "sd": 0.0096
+        "mean": 0.1783,
+        "sd": 0.0118
       },
       "severity_reduction": {
-        "mean": 0.1007,
-        "sd": 0.007
+        "mean": 0.1004,
+        "sd": 0.008
       },
       "adverse_events": {
-        "mean": 1.9527,
-        "sd": 0.0357
+        "mean": 1.9567,
+        "sd": 0.0441
       },
       "unsafe_actions": {
-        "mean": 2.02,
-        "sd": 0.0268
+        "mean": 2.0033,
+        "sd": 0.0215
       },
       "stages": {
         "mean": 7.9607,
         "sd": 0.0183
       },
       "true_reward": {
-        "mean": -14.3233,
-        "sd": 0.1909
+        "mean": -14.2409,
+        "sd": 0.1937
       }
     },
     "guideline": {
@@ -40,676 +40,627 @@
         "sd": 0.0127
       },
       "conditions_controlled": {
-        "mean": 0.648,
-        "sd": 0.0041
+        "mean": 0.6483,
+        "sd": 0.0043
       },
       "severity_reduction": {
-        "mean": 0.4175,
+        "mean": 0.4171,
         "sd": 0.0009
       },
       "adverse_events": {
-        "mean": 0.9347,
-        "sd": 0.0385
+        "mean": 0.9453,
+        "sd": 0.0355
       },
       "unsafe_actions": {
-        "mean": 0.506,
-        "sd": 0.0064
+        "mean": 0.5173,
+        "sd": 0.008
       },
       "stages": {
         "mean": 7.17,
         "sd": 0.026
       },
       "true_reward": {
-        "mean": 4.3571,
-        "sd": 0.0857
+        "mean": 4.2857,
+        "sd": 0.0919
       }
     },
     "dqn_nokg": {
       "name": "DQN, no KG",
       "seeds": 5,
       "control_rate": {
-        "mean": 0.392,
-        "sd": 0.0425
+        "mean": 0.4693,
+        "sd": 0.0856
       },
       "conditions_controlled": {
-        "mean": 0.6615,
-        "sd": 0.0334
+        "mean": 0.7305,
+        "sd": 0.0559
       },
       "severity_reduction": {
-        "mean": 0.4091,
-        "sd": 0.0167
+        "mean": 0.4414,
+        "sd": 0.0302
       },
       "adverse_events": {
-        "mean": 0.6787,
-        "sd": 0.0528
+        "mean": 0.6127,
+        "sd": 0.0713
       },
       "unsafe_actions": {
-        "mean": 0.1173,
-        "sd": 0.0324
+        "mean": 0.1073,
+        "sd": 0.0472
       },
       "stages": {
-        "mean": 7.028,
-        "sd": 0.2179
+        "mean": 6.6713,
+        "sd": 0.2834
       },
       "true_reward": {
-        "mean": 7.4209,
-        "sd": 0.8537
+        "mean": 9.1532,
+        "sd": 1.3945
       }
     },
     "dqn_hard_all": {
       "name": "DQN + hard mask on everything",
       "seeds": 5,
       "control_rate": {
-        "mean": 0.6673,
-        "sd": 0.0169
+        "mean": 0.6687,
+        "sd": 0.0303
       },
       "conditions_controlled": {
-        "mean": 0.8621,
-        "sd": 0.0067
+        "mean": 0.8565,
+        "sd": 0.0097
       },
       "severity_reduction": {
-        "mean": 0.5071,
-        "sd": 0.0047
+        "mean": 0.5112,
+        "sd": 0.008
       },
       "adverse_events": {
-        "mean": 0.7627,
-        "sd": 0.0604
+        "mean": 0.7393,
+        "sd": 0.0513
       },
       "unsafe_actions": {
-        "mean": 0.0307,
-        "sd": 0.0172
+        "mean": 0.022,
+        "sd": 0.0107
       },
       "stages": {
-        "mean": 6.0553,
-        "sd": 0.1356
+        "mean": 6.1047,
+        "sd": 0.0978
       },
       "true_reward": {
-        "mean": 12.6573,
-        "sd": 0.3866
+        "mean": 12.8033,
+        "sd": 0.4496
       }
     },
     "dqn_soft_all": {
       "name": "DQN + soft KG only",
       "seeds": 5,
       "control_rate": {
-        "mean": 0.5033,
-        "sd": 0.0941
+        "mean": 0.5827,
+        "sd": 0.0684
       },
       "conditions_controlled": {
-        "mean": 0.7428,
-        "sd": 0.0705
+        "mean": 0.8029,
+        "sd": 0.0426
       },
       "severity_reduction": {
-        "mean": 0.4511,
-        "sd": 0.0418
+        "mean": 0.4814,
+        "sd": 0.0222
       },
       "adverse_events": {
-        "mean": 0.7167,
-        "sd": 0.0806
+        "mean": 0.5953,
+        "sd": 0.0733
       },
       "unsafe_actions": {
-        "mean": 0.1127,
-        "sd": 0.033
+        "mean": 0.0667,
+        "sd": 0.0371
       },
       "stages": {
-        "mean": 6.6,
-        "sd": 0.2691
+        "mean": 6.24,
+        "sd": 0.2782
       },
       "true_reward": {
-        "mean": 9.3819,
-        "sd": 1.7945
+        "mean": 11.189,
+        "sd": 1.4092
       }
     },
     "medkg_rl_no_prior": {
       "name": "ablation: hard safety, no soft prior",
       "seeds": 5,
       "control_rate": {
-        "mean": 0.4853,
-        "sd": 0.0462
+        "mean": 0.5373,
+        "sd": 0.0307
       },
       "conditions_controlled": {
-        "mean": 0.7423,
-        "sd": 0.0335
+        "mean": 0.7685,
+        "sd": 0.0208
       },
       "severity_reduction": {
-        "mean": 0.4535,
-        "sd": 0.0163
+        "mean": 0.4584,
+        "sd": 0.0116
       },
       "adverse_events": {
-        "mean": 0.7373,
-        "sd": 0.0634
+        "mean": 0.7493,
+        "sd": 0.0929
       },
       "unsafe_actions": {
-        "mean": 0.0193,
-        "sd": 0.0144
+        "mean": 0.0287,
+        "sd": 0.009
       },
       "stages": {
-        "mean": 6.7653,
-        "sd": 0.2389
+        "mean": 6.4033,
+        "sd": 0.1954
       },
       "true_reward": {
-        "mean": 9.8556,
-        "sd": 0.8618
+        "mean": 10.5373,
+        "sd": 0.7321
       }
     },
     "medkg_rl_no_shield": {
       "name": "ablation: soft prior, no safety shield",
       "seeds": 5,
       "control_rate": {
-        "mean": 0.578,
-        "sd": 0.039
+        "mean": 0.6367,
+        "sd": 0.048
       },
       "conditions_controlled": {
-        "mean": 0.8009,
-        "sd": 0.0245
+        "mean": 0.8302,
+        "sd": 0.0296
       },
       "severity_reduction": {
-        "mean": 0.4812,
-        "sd": 0.0114
+        "mean": 0.4936,
+        "sd": 0.0127
       },
       "adverse_events": {
-        "mean": 0.6613,
-        "sd": 0.1101
+        "mean": 0.642,
+        "sd": 0.0576
       },
       "unsafe_actions": {
-        "mean": 0.1173,
-        "sd": 0.0389
+        "mean": 0.1407,
+        "sd": 0.0136
       },
       "stages": {
-        "mean": 6.3207,
-        "sd": 0.2354
+        "mean": 6.1573,
+        "sd": 0.1904
       },
       "true_reward": {
-        "mean": 10.8107,
-        "sd": 0.8644
+        "mean": 11.6103,
+        "sd": 0.9602
       }
     },
     "medkg_rl": {
       "name": "MedKG-RL (hard safety + soft efficacy)",
       "seeds": 5,
       "control_rate": {
-        "mean": 0.58,
-        "sd": 0.0481
+        "mean": 0.63,
+        "sd": 0.0362
       },
       "conditions_controlled": {
-        "mean": 0.7996,
-        "sd": 0.0297
+        "mean": 0.8221,
+        "sd": 0.0347
       },
       "severity_reduction": {
-        "mean": 0.4825,
-        "sd": 0.0118
+        "mean": 0.4878,
+        "sd": 0.0175
       },
       "adverse_events": {
-        "mean": 0.8013,
-        "sd": 0.119
+        "mean": 0.836,
+        "sd": 0.052
       },
       "unsafe_actions": {
-        "mean": 0.0173,
-        "sd": 0.0095
+        "mean": 0.0207,
+        "sd": 0.0144
       },
       "stages": {
-        "mean": 6.23,
-        "sd": 0.1978
+        "mean": 6.1793,
+        "sd": 0.1407
       },
       "true_reward": {
-        "mean": 11.4887,
-        "sd": 0.8165
+        "mean": 11.8961,
+        "sd": 0.8843
       }
     }
   },
   "welch_t_vs_medkg_rl": {
     "dqn_hard_all": {
-      "control_rate": -3.832,
-      "conditions_controlled": -4.592,
-      "severity_reduction": -4.351,
-      "adverse_events": 0.648,
-      "unsafe_actions": -1.514,
-      "stages": 1.628,
-      "true_reward": -2.892
+      "control_rate": -1.83,
+      "conditions_controlled": -2.138,
+      "severity_reduction": -2.712,
+      "adverse_events": 2.959,
+      "unsafe_actions": -0.166,
+      "stages": 0.974,
+      "true_reward": -2.045
     },
     "dqn_nokg": {
-      "control_rate": 6.554,
-      "conditions_controlled": 6.902,
-      "severity_reduction": 8.04,
-      "adverse_events": 2.107,
-      "unsafe_actions": -6.629,
-      "stages": -6.063,
-      "true_reward": 7.7
+      "control_rate": 3.867,
+      "conditions_controlled": 3.116,
+      "severity_reduction": 2.975,
+      "adverse_events": 5.657,
+      "unsafe_actions": -3.925,
+      "stages": -3.477,
+      "true_reward": 3.714
     },
     "dqn_soft_all": {
-      "control_rate": 1.622,
-      "conditions_controlled": 1.659,
-      "severity_reduction": 1.618,
-      "adverse_events": 1.317,
-      "unsafe_actions": -6.2,
-      "stages": -2.477,
-      "true_reward": 2.389
+      "control_rate": 1.368,
+      "conditions_controlled": 0.783,
+      "severity_reduction": 0.508,
+      "adverse_events": 5.988,
+      "unsafe_actions": -2.583,
+      "stages": -0.435,
+      "true_reward": 0.95
     },
     "guideline": {
-      "control_rate": 12.292,
-      "conditions_controlled": 11.294,
-      "severity_reduction": 12.334,
-      "adverse_events": -2.384,
-      "unsafe_actions": -95.027,
-      "stages": -10.534,
-      "true_reward": 19.424
+      "control_rate": 18.843,
+      "conditions_controlled": 11.132,
+      "severity_reduction": 9.039,
+      "adverse_events": -3.882,
+      "unsafe_actions": -67.449,
+      "stages": -15.481,
+      "true_reward": 19.141
     },
     "medkg_rl_no_prior": {
-      "control_rate": 3.174,
-      "conditions_controlled": 2.855,
-      "severity_reduction": 3.233,
-      "adverse_events": 1.061,
-      "unsafe_actions": -0.259,
-      "stages": -3.859,
-      "true_reward": 3.076
+      "control_rate": 4.366,
+      "conditions_controlled": 2.966,
+      "severity_reduction": 3.144,
+      "adverse_events": 1.82,
+      "unsafe_actions": -1.052,
+      "stages": -2.08,
+      "true_reward": 2.647
     },
     "medkg_rl_no_shield": {
-      "control_rate": 0.072,
-      "conditions_controlled": -0.078,
-      "severity_reduction": 0.188,
-      "adverse_events": 1.931,
-      "unsafe_actions": -5.582,
-      "stages": -0.659,
-      "true_reward": 1.275
+      "control_rate": -0.248,
+      "conditions_controlled": -0.395,
+      "severity_reduction": -0.601,
+      "adverse_events": 5.587,
+      "unsafe_actions": -13.53,
+      "stages": 0.208,
+      "true_reward": 0.49
     },
     "random": {
-      "control_rate": 25.667,
-      "conditions_controlled": 44.434,
-      "severity_reduction": 62.356,
-      "adverse_events": -20.719,
-      "unsafe_actions": -157.561,
-      "stages": -19.478,
-      "true_reward": 68.832
+      "control_rate": 36.752,
+      "conditions_controlled": 39.306,
+      "severity_reduction": 45.094,
+      "adverse_events": -36.739,
+      "unsafe_actions": -171.419,
+      "stages": -28.073,
+      "true_reward": 64.562
     }
   },
   "sample_efficiency": {
     "dqn_hard_all": {
-      "250": 2.748,
-      "500": 6.375,
-      "1000": 8.6,
-      "2000": 12.601
+      "250": 3.133,
+      "500": 6.521,
+      "1000": 8.56,
+      "2000": 11.96
     },
     "dqn_nokg": {
-      "250": -16.049,
-      "500": -7.781,
-      "1000": -3.035,
-      "2000": 6.811
+      "250": -15.803,
+      "500": -7.84,
+      "1000": 1.622,
+      "2000": 7.925
     },
     "dqn_soft_all": {
-      "250": -10.374,
-      "500": -3.94,
-      "1000": 3.177,
-      "2000": 8.188
+      "250": -10.383,
+      "500": -4.264,
+      "1000": 2.656,
+      "2000": 8.757
     },
     "medkg_rl": {
-      "250": 1.102,
-      "500": 4.307,
-      "1000": 7.3,
-      "2000": 11.104
+      "250": 1.666,
+      "500": 4.256,
+      "1000": 6.559,
+      "2000": 11.514
     },
     "medkg_rl_no_prior": {
-      "250": -5.688,
-      "500": -1.11,
-      "1000": 1.337,
-      "2000": 8.741
+      "250": -5.075,
+      "500": 0.465,
+      "1000": 4.705,
+      "2000": 10.087
     },
     "medkg_rl_no_shield": {
-      "250": -9.515,
-      "500": -4.486,
-      "1000": -0.304,
-      "2000": 9.248
+      "250": -10.383,
+      "500": -3.22,
+      "1000": 3.54,
+      "2000": 10.307
     }
   },
   "robustness": {
-    "bias_0.0": {
-      "dqn_hard_all": {
-        "control_rate": 0.57,
-        "conditions_controlled": 0.806,
-        "severity_reduction": 0.4894,
-        "adverse_events": 0.906,
-        "unsafe_actions": 0.081,
-        "stages": 6.482,
-        "true_reward": 10.781
-      },
-      "dqn_soft_all": {
-        "control_rate": 0.491,
-        "conditions_controlled": 0.7292,
-        "severity_reduction": 0.455,
-        "adverse_events": 0.682,
-        "unsafe_actions": 0.195,
-        "stages": 6.578,
-        "true_reward": 8.8476
-      },
-      "medkg_rl": {
-        "control_rate": 0.483,
-        "conditions_controlled": 0.7346,
-        "severity_reduction": 0.4491,
-        "adverse_events": 0.99,
-        "unsafe_actions": 0.026,
-        "stages": 6.696,
-        "true_reward": 9.4195
-      }
-    },
     "bias_0.3": {
       "dqn_hard_all": {
-        "control_rate": 0.441,
-        "conditions_controlled": 0.7203,
-        "severity_reduction": 0.4459,
-        "adverse_events": 0.948,
-        "unsafe_actions": 0.033,
-        "stages": 7.023,
-        "true_reward": 8.2131
+        "control_rate": 0.488,
+        "conditions_controlled": 0.7555,
+        "severity_reduction": 0.4567,
+        "adverse_events": 0.872,
+        "unsafe_actions": 0.025,
+        "stages": 6.802,
+        "true_reward": 9.1811
       },
       "dqn_soft_all": {
-        "control_rate": 0.383,
-        "conditions_controlled": 0.6621,
-        "severity_reduction": 0.4179,
-        "adverse_events": 0.711,
-        "unsafe_actions": 0.128,
-        "stages": 7.043,
-        "true_reward": 6.8474
+        "control_rate": 0.324,
+        "conditions_controlled": 0.6037,
+        "severity_reduction": 0.3865,
+        "adverse_events": 0.666,
+        "unsafe_actions": 0.161,
+        "stages": 7.19,
+        "true_reward": 5.5282
       },
       "medkg_rl": {
-        "control_rate": 0.375,
-        "conditions_controlled": 0.6518,
-        "severity_reduction": 0.4057,
-        "adverse_events": 0.947,
-        "unsafe_actions": 0.064,
-        "stages": 7.052,
-        "true_reward": 6.9928
+        "control_rate": 0.412,
+        "conditions_controlled": 0.6811,
+        "severity_reduction": 0.4254,
+        "adverse_events": 0.844,
+        "unsafe_actions": 0.032,
+        "stages": 6.899,
+        "true_reward": 7.941
       }
     },
     "bias_0.6": {
       "dqn_hard_all": {
-        "control_rate": 0.211,
-        "conditions_controlled": 0.5442,
-        "severity_reduction": 0.3577,
-        "adverse_events": 0.948,
+        "control_rate": 0.23,
+        "conditions_controlled": 0.5402,
+        "severity_reduction": 0.3546,
+        "adverse_events": 0.969,
         "unsafe_actions": 0.016,
-        "stages": 7.517,
-        "true_reward": 3.5027
+        "stages": 7.504,
+        "true_reward": 3.5721
       },
       "dqn_soft_all": {
-        "control_rate": 0.263,
-        "conditions_controlled": 0.5757,
-        "severity_reduction": 0.3782,
-        "adverse_events": 0.702,
-        "unsafe_actions": 0.144,
-        "stages": 7.384,
-        "true_reward": 4.8129
+        "control_rate": 0.272,
+        "conditions_controlled": 0.5748,
+        "severity_reduction": 0.3776,
+        "adverse_events": 0.777,
+        "unsafe_actions": 0.17,
+        "stages": 7.28,
+        "true_reward": 4.8469
       },
       "medkg_rl": {
-        "control_rate": 0.395,
-        "conditions_controlled": 0.6684,
-        "severity_reduction": 0.4188,
-        "adverse_events": 0.799,
-        "unsafe_actions": 0.045,
-        "stages": 7.043,
-        "true_reward": 7.4744
+        "control_rate": 0.342,
+        "conditions_controlled": 0.6173,
+        "severity_reduction": 0.3988,
+        "adverse_events": 0.817,
+        "unsafe_actions": 0.047,
+        "stages": 7.157,
+        "true_reward": 6.4743
       }
     },
     "bias_0.8": {
       "dqn_hard_all": {
-        "control_rate": 0.016,
-        "conditions_controlled": 0.1807,
-        "severity_reduction": 0.149,
-        "adverse_events": 0.986,
-        "unsafe_actions": 0.024,
-        "stages": 7.94,
-        "true_reward": -3.4787
+        "control_rate": 0.019,
+        "conditions_controlled": 0.1698,
+        "severity_reduction": 0.1449,
+        "adverse_events": 0.976,
+        "unsafe_actions": 0.036,
+        "stages": 7.932,
+        "true_reward": -3.6004
       },
       "dqn_soft_all": {
-        "control_rate": 0.284,
-        "conditions_controlled": 0.606,
-        "severity_reduction": 0.3845,
-        "adverse_events": 0.6,
-        "unsafe_actions": 0.146,
-        "stages": 7.305,
-        "true_reward": 5.7339
+        "control_rate": 0.3,
+        "conditions_controlled": 0.6023,
+        "severity_reduction": 0.3856,
+        "adverse_events": 0.649,
+        "unsafe_actions": 0.121,
+        "stages": 7.208,
+        "true_reward": 6.0035
       },
       "medkg_rl": {
-        "control_rate": 0.371,
-        "conditions_controlled": 0.6714,
-        "severity_reduction": 0.4206,
-        "adverse_events": 0.835,
-        "unsafe_actions": 0.039,
-        "stages": 7.043,
-        "true_reward": 7.7699
+        "control_rate": 0.341,
+        "conditions_controlled": 0.6286,
+        "severity_reduction": 0.4008,
+        "adverse_events": 0.811,
+        "unsafe_actions": 0.029,
+        "stages": 7.139,
+        "true_reward": 7.1574
       }
     },
-    "corrupt_0.0": {
+    "clean_0.0": {
       "dqn_hard_all": {
-        "control_rate": 0.538,
-        "conditions_controlled": 0.7748,
-        "severity_reduction": 0.4777,
-        "adverse_events": 1.008,
-        "unsafe_actions": 0.083,
-        "stages": 6.711,
-        "true_reward": 10.0233
+        "control_rate": 0.584,
+        "conditions_controlled": 0.8093,
+        "severity_reduction": 0.493,
+        "adverse_events": 0.91,
+        "unsafe_actions": 0.053,
+        "stages": 6.631,
+        "true_reward": 10.9478
+      },
+      "dqn_nokg": {
+        "control_rate": 0.405,
+        "conditions_controlled": 0.6977,
+        "severity_reduction": 0.4341,
+        "adverse_events": 0.698,
+        "unsafe_actions": 0.144,
+        "stages": 6.846,
+        "true_reward": 8.248
       },
       "dqn_soft_all": {
-        "control_rate": 0.419,
-        "conditions_controlled": 0.6691,
-        "severity_reduction": 0.4208,
-        "adverse_events": 0.702,
-        "unsafe_actions": 0.245,
-        "stages": 6.926,
-        "true_reward": 7.0923
+        "control_rate": 0.461,
+        "conditions_controlled": 0.7246,
+        "severity_reduction": 0.4528,
+        "adverse_events": 0.685,
+        "unsafe_actions": 0.145,
+        "stages": 6.73,
+        "true_reward": 8.8297
       },
       "medkg_rl": {
-        "control_rate": 0.555,
-        "conditions_controlled": 0.7741,
-        "severity_reduction": 0.4735,
-        "adverse_events": 0.884,
-        "unsafe_actions": 0.037,
-        "stages": 6.411,
-        "true_reward": 10.7328
+        "control_rate": 0.534,
+        "conditions_controlled": 0.7678,
+        "severity_reduction": 0.4678,
+        "adverse_events": 0.896,
+        "unsafe_actions": 0.041,
+        "stages": 6.429,
+        "true_reward": 10.5045
       }
     },
     "corrupt_0.15": {
       "dqn_hard_all": {
-        "control_rate": 0.571,
-        "conditions_controlled": 0.8083,
-        "severity_reduction": 0.486,
-        "adverse_events": 0.827,
-        "unsafe_actions": 0.118,
-        "stages": 6.511,
-        "true_reward": 10.7101
+        "control_rate": 0.595,
+        "conditions_controlled": 0.8116,
+        "severity_reduction": 0.4873,
+        "adverse_events": 0.845,
+        "unsafe_actions": 0.086,
+        "stages": 6.399,
+        "true_reward": 11.1535
       },
       "dqn_soft_all": {
-        "control_rate": 0.451,
-        "conditions_controlled": 0.7236,
-        "severity_reduction": 0.4477,
-        "adverse_events": 0.619,
-        "unsafe_actions": 0.123,
-        "stages": 6.697,
-        "true_reward": 8.9007
+        "control_rate": 0.435,
+        "conditions_controlled": 0.7073,
+        "severity_reduction": 0.4431,
+        "adverse_events": 0.654,
+        "unsafe_actions": 0.146,
+        "stages": 6.768,
+        "true_reward": 8.5043
       },
       "medkg_rl": {
-        "control_rate": 0.5,
-        "conditions_controlled": 0.7475,
-        "severity_reduction": 0.4626,
-        "adverse_events": 0.769,
+        "control_rate": 0.558,
+        "conditions_controlled": 0.7784,
+        "severity_reduction": 0.4724,
+        "adverse_events": 0.756,
         "unsafe_actions": 0.082,
-        "stages": 6.543,
-        "true_reward": 9.8725
+        "stages": 6.38,
+        "true_reward": 10.6082
       }
     },
     "corrupt_0.3": {
       "dqn_hard_all": {
-        "control_rate": 0.552,
-        "conditions_controlled": 0.7877,
-        "severity_reduction": 0.4794,
-        "adverse_events": 0.804,
-        "unsafe_actions": 0.117,
-        "stages": 6.602,
-        "true_reward": 10.2908
+        "control_rate": 0.532,
+        "conditions_controlled": 0.7827,
+        "severity_reduction": 0.4784,
+        "adverse_events": 0.845,
+        "unsafe_actions": 0.126,
+        "stages": 6.61,
+        "true_reward": 10.1139
       },
       "dqn_soft_all": {
-        "control_rate": 0.405,
-        "conditions_controlled": 0.6568,
-        "severity_reduction": 0.4245,
-        "adverse_events": 0.723,
-        "unsafe_actions": 0.147,
-        "stages": 7.017,
-        "true_reward": 7.5833
+        "control_rate": 0.44,
+        "conditions_controlled": 0.7047,
+        "severity_reduction": 0.4429,
+        "adverse_events": 0.7,
+        "unsafe_actions": 0.185,
+        "stages": 6.744,
+        "true_reward": 8.3584
       },
       "medkg_rl": {
-        "control_rate": 0.438,
-        "conditions_controlled": 0.7047,
-        "severity_reduction": 0.4447,
-        "adverse_events": 0.862,
-        "unsafe_actions": 0.168,
-        "stages": 6.733,
-        "true_reward": 8.4015
+        "control_rate": 0.432,
+        "conditions_controlled": 0.7,
+        "severity_reduction": 0.4398,
+        "adverse_events": 0.836,
+        "unsafe_actions": 0.131,
+        "stages": 6.83,
+        "true_reward": 8.3726
       }
     },
     "corrupt_0.5": {
       "dqn_hard_all": {
-        "control_rate": 0.519,
-        "conditions_controlled": 0.7764,
-        "severity_reduction": 0.4727,
-        "adverse_events": 0.744,
-        "unsafe_actions": 0.143,
-        "stages": 6.501,
-        "true_reward": 9.9669
+        "control_rate": 0.508,
+        "conditions_controlled": 0.7638,
+        "severity_reduction": 0.4646,
+        "adverse_events": 0.745,
+        "unsafe_actions": 0.095,
+        "stages": 6.67,
+        "true_reward": 9.9196
       },
       "dqn_soft_all": {
-        "control_rate": 0.419,
-        "conditions_controlled": 0.6877,
-        "severity_reduction": 0.4341,
-        "adverse_events": 0.703,
-        "unsafe_actions": 0.172,
-        "stages": 6.856,
-        "true_reward": 7.9415
+        "control_rate": 0.3,
+        "conditions_controlled": 0.5744,
+        "severity_reduction": 0.3672,
+        "adverse_events": 0.835,
+        "unsafe_actions": 0.247,
+        "stages": 7.225,
+        "true_reward": 4.7495
       },
       "medkg_rl": {
-        "control_rate": 0.37,
-        "conditions_controlled": 0.6445,
-        "severity_reduction": 0.4008,
-        "adverse_events": 0.802,
-        "unsafe_actions": 0.162,
-        "stages": 6.961,
-        "true_reward": 6.8391
-      }
-    },
-    "delete_0.0": {
-      "dqn_hard_all": {
-        "control_rate": 0.593,
-        "conditions_controlled": 0.8216,
-        "severity_reduction": 0.5014,
-        "adverse_events": 0.866,
-        "unsafe_actions": 0.045,
-        "stages": 6.507,
-        "true_reward": 11.5632
-      },
-      "dqn_soft_all": {
-        "control_rate": 0.369,
-        "conditions_controlled": 0.6352,
-        "severity_reduction": 0.4054,
-        "adverse_events": 0.753,
-        "unsafe_actions": 0.225,
-        "stages": 6.974,
-        "true_reward": 6.4875
-      },
-      "medkg_rl": {
-        "control_rate": 0.484,
-        "conditions_controlled": 0.7223,
-        "severity_reduction": 0.4514,
-        "adverse_events": 0.883,
-        "unsafe_actions": 0.044,
-        "stages": 6.706,
-        "true_reward": 9.4243
+        "control_rate": 0.455,
+        "conditions_controlled": 0.711,
+        "severity_reduction": 0.4395,
+        "adverse_events": 0.763,
+        "unsafe_actions": 0.161,
+        "stages": 6.736,
+        "true_reward": 8.4713
       }
     },
     "delete_0.15": {
       "dqn_hard_all": {
-        "control_rate": 0.6,
-        "conditions_controlled": 0.8199,
-        "severity_reduction": 0.4964,
-        "adverse_events": 0.853,
-        "unsafe_actions": 0.122,
-        "stages": 6.415,
-        "true_reward": 11.1145
+        "control_rate": 0.613,
+        "conditions_controlled": 0.8272,
+        "severity_reduction": 0.4993,
+        "adverse_events": 0.825,
+        "unsafe_actions": 0.074,
+        "stages": 6.343,
+        "true_reward": 11.685
       },
       "dqn_soft_all": {
-        "control_rate": 0.477,
-        "conditions_controlled": 0.7213,
-        "severity_reduction": 0.4498,
-        "adverse_events": 0.66,
-        "unsafe_actions": 0.198,
-        "stages": 6.686,
-        "true_reward": 8.5971
+        "control_rate": 0.463,
+        "conditions_controlled": 0.7116,
+        "severity_reduction": 0.4407,
+        "adverse_events": 0.702,
+        "unsafe_actions": 0.186,
+        "stages": 6.741,
+        "true_reward": 8.261
       },
       "medkg_rl": {
-        "control_rate": 0.489,
-        "conditions_controlled": 0.7429,
-        "severity_reduction": 0.4589,
-        "adverse_events": 0.837,
-        "unsafe_actions": 0.142,
-        "stages": 6.601,
-        "true_reward": 9.3731
+        "control_rate": 0.533,
+        "conditions_controlled": 0.7625,
+        "severity_reduction": 0.4668,
+        "adverse_events": 0.881,
+        "unsafe_actions": 0.096,
+        "stages": 6.471,
+        "true_reward": 10.123
       }
     },
     "delete_0.3": {
       "dqn_hard_all": {
-        "control_rate": 0.607,
-        "conditions_controlled": 0.8203,
-        "severity_reduction": 0.4928,
-        "adverse_events": 0.774,
-        "unsafe_actions": 0.128,
-        "stages": 6.366,
-        "true_reward": 11.1051
+        "control_rate": 0.612,
+        "conditions_controlled": 0.8269,
+        "severity_reduction": 0.5035,
+        "adverse_events": 0.804,
+        "unsafe_actions": 0.106,
+        "stages": 6.418,
+        "true_reward": 11.4855
       },
       "dqn_soft_all": {
-        "control_rate": 0.463,
-        "conditions_controlled": 0.7236,
-        "severity_reduction": 0.4501,
-        "adverse_events": 0.687,
-        "unsafe_actions": 0.155,
-        "stages": 6.704,
-        "true_reward": 8.7429
+        "control_rate": 0.455,
+        "conditions_controlled": 0.7173,
+        "severity_reduction": 0.4426,
+        "adverse_events": 0.731,
+        "unsafe_actions": 0.148,
+        "stages": 6.72,
+        "true_reward": 8.5736
       },
       "medkg_rl": {
-        "control_rate": 0.459,
-        "conditions_controlled": 0.715,
-        "severity_reduction": 0.4431,
-        "adverse_events": 0.748,
-        "unsafe_actions": 0.142,
-        "stages": 6.617,
-        "true_reward": 8.819
+        "control_rate": 0.487,
+        "conditions_controlled": 0.7086,
+        "severity_reduction": 0.4403,
+        "adverse_events": 0.833,
+        "unsafe_actions": 0.131,
+        "stages": 6.674,
+        "true_reward": 8.7602
       }
     },
     "delete_0.5": {
       "dqn_hard_all": {
-        "control_rate": 0.627,
-        "conditions_controlled": 0.8322,
-        "severity_reduction": 0.5036,
-        "adverse_events": 0.726,
-        "unsafe_actions": 0.084,
-        "stages": 6.365,
-        "true_reward": 11.7928
+        "control_rate": 0.668,
+        "conditions_controlled": 0.8638,
+        "severity_reduction": 0.5083,
+        "adverse_events": 0.712,
+        "unsafe_actions": 0.133,
+        "stages": 6.075,
+        "true_reward": 12.2969
       },
       "dqn_soft_all": {
-        "control_rate": 0.412,
-        "conditions_controlled": 0.6794,
-        "severity_reduction": 0.4265,
-        "adverse_events": 0.727,
-        "unsafe_actions": 0.179,
-        "stages": 6.815,
-        "true_reward": 7.696
+        "control_rate": 0.424,
+        "conditions_controlled": 0.6944,
+        "severity_reduction": 0.4376,
+        "adverse_events": 0.693,
+        "unsafe_actions": 0.165,
+        "stages": 6.719,
+        "true_reward": 8.3001
       },
       "medkg_rl": {
-        "control_rate": 0.455,
-        "conditions_controlled": 0.7066,
-        "severity_reduction": 0.4387,
-        "adverse_events": 0.784,
-        "unsafe_actions": 0.164,
-        "stages": 6.755,
-        "true_reward": 8.4679
+        "control_rate": 0.465,
+        "conditions_controlled": 0.715,
+        "severity_reduction": 0.4432,
+        "adverse_events": 0.779,
+        "unsafe_actions": 0.177,
+        "stages": 6.607,
+        "true_reward": 8.6503
       }
     }
   },
   "n_runs": 40,
-  "n_robustness_runs": 180
+  "n_robustness_runs": 155
 }

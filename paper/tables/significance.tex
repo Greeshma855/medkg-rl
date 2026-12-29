@@ -1,21 +1,24 @@
 \begin{table}[t]
 \centering
-\caption{Welch's unequal-variance $t$-test on per-seed means, two-sided. Each seed is an independently trained agent scored on the same held-out cohort.}
+\caption{Welch's unequal-variance $t$-test on per-seed means, two-sided. Each seed is an independently trained agent scored on the same held-out cohort. Lag is the share of the most effective therapies missing from the graph.}
 \label{tab:sig}
-\small
+\footnotesize
 \begin{tabular}{llrrr}
 \toprule
 Measure & Comparison & $\Delta$ & $t$ & $p$ \\
 \midrule
-Control rate & MedKG-RL vs DQN without the KG & +0.188 & 6.55 & $<$0.001 \\
-Control rate & MedKG-RL vs the guideline rule & +0.273 & 12.29 & $<$0.001 \\
-Control rate & All-hard KG vs MedKG-RL & +0.087 & 3.83 & 0.012 \\
-Unsafe presc. & MedKG-RL vs DQN without the KG & -0.100 & -6.63 & 0.002 \\
-Control rate & MedKG-RL vs itself without the soft prior & +0.095 & 3.17 & 0.013 \\
-Unsafe presc. & MedKG-RL vs itself without the shield & -0.100 & -5.58 & 0.004 \\
-Control rate & MedKG-RL vs all-hard KG, 80\% lag & +0.355 & 15.04 & $<$0.001 \\
-Control rate & MedKG-RL vs all-soft KG, 80\% lag & +0.087 & 2.00 & 0.087 \\
-Unsafe presc. & MedKG-RL vs all-soft KG, 80\% lag & -0.107 & -3.34 & 0.016 \\
+Control rate & MedKG-RL vs DQN without the KG & +0.161 & 3.87 & 0.01 \\
+Control rate & MedKG-RL vs the guideline rule & +0.323 & 18.84 & $<$0.001 \\
+Control rate & All-hard KG vs MedKG-RL & +0.039 & 1.83 & 0.11 \\
+Unsafe presc. & MedKG-RL vs DQN without the KG & -0.087 & -3.92 & 0.012 \\
+Control rate & MedKG-RL vs itself without the soft prior & +0.093 & 4.37 & 0.003 \\
+Unsafe presc. & MedKG-RL vs itself without the shield & -0.120 & -13.53 & $<$0.001 \\
+Control rate & MedKG-RL vs all-hard KG, 30\% lag & -0.076 & -2.70 & 0.042 \\
+Control rate & MedKG-RL vs all-hard KG, 60\% lag & +0.112 & 2.25 & 0.083 \\
+Control rate & MedKG-RL vs all-hard KG, 80\% lag & +0.322 & 6.70 & 0.003 \\
+Control rate & MedKG-RL vs DQN without the KG, 80\% lag & -0.064 & -1.30 & 0.26 \\
+Control rate & MedKG-RL vs all-soft KG, 80\% lag & +0.041 & 0.79 & 0.46 \\
+Unsafe presc. & MedKG-RL vs all-soft KG, 80\% lag & -0.092 & -3.07 & 0.035 \\
 \bottomrule
 \end{tabular}
 \end{table}

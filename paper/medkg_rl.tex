@@ -1,55 +1,62 @@
-\documentclass[conference]{IEEEtran}
-\IEEEoverridecommandlockouts
-
-\usepackage{cite}
+\documentclass[runningheads,a4paper]{llncs}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[utf8]{inputenc}
 \usepackage{amsmath,amssymb}
 \usepackage{graphicx}
 \usepackage{booktabs}
 \usepackage{url}
 \usepackage[hidelinks]{hyperref}
 
+% \blindtrue builds the anonymous version (see anonymous.tex)
+\newif\ifblind
+\ifdefined\BLIND\blindtrue\fi
+
 \begin{document}
 
-\title{MedKG-RL: Asymmetric Knowledge-Graph Constraints for\\
-Explainable Multi-Stage Treatment Pathway Discovery}
+\title{MedKG-RL: Asymmetric Knowledge-Graph Constraints for Explainable
+Multi-Stage Treatment Pathway Discovery}
+\titlerunning{MedKG-RL: Asymmetric Knowledge-Graph Constraints}
 
-\author{
-\IEEEauthorblockN{Morsu Greeshma, Majjiga Sankeerthana Rupini Reddy,
-Lokineni Hindhuja, and Pendli Bhavya Sree}
-\IEEEauthorblockA{\textit{Department of Computer Science and Engineering} \\
-\textit{Keshav Memorial Institute of Technology} \\
-Hyderabad, Telangana, India}}
+\ifblind
+\author{Anonymous Author(s)}
+\authorrunning{Anonymous Author(s)}
+\institute{Affiliation withheld for review}
+\else
+\author{Morsu Greeshma \and Majjiga Sankeerthana Rupini Reddy \and
+Lokineni Hindhuja \and Pendli Bhavya Sree}
+\authorrunning{M. Greeshma et al.}
+\institute{Department of Computer Science and Engineering,\\
+Keshav Memorial Institute of Technology, Hyderabad, Telangana, India}
+\fi
 
 \maketitle
 
 \begin{abstract}
 Patients with several chronic conditions are treated in stages: a therapy is
-started, the response is observed, and the next decision depends on it.
-Existing knowledge-graph methods for medication recommendation predict a single
-drug set per visit, and existing reinforcement-learning methods for dynamic
-treatment regimes encode medical knowledge through hand-written rules rather
-than a large biomedical graph. We present MedKG-RL, which couples a biomedical
-knowledge graph with a reinforcement-learning agent for multi-stage treatment
-selection in multi-morbid patients. Our central claim is that the two kinds of
-knowledge a medical graph carries are not equally reliable and must therefore
-enter the agent asymmetrically: safety relations (contraindications and major
-drug--drug interactions) are used as a \emph{hard} action shield, while
-efficacy relations (indications), which are known to be incomplete, are used
-only as a \emph{soft} prior on action values and on the reward. We evaluate on
-MedKG-Sim, a treatment environment built from PrimeKG whose ground truth
-deliberately differs from the graph the agent sees. With an intact graph,
-hard-masking everything is strongest; but as the agent's graph is damaged --
-the realistic condition for biomedical knowledge bases -- it degrades sharply,
-while the asymmetric design retains both control of disease and safety. Every
-recommendation is accompanied by the graph paths that support it and the
-relations that ruled out the alternatives. Code, the environment and a
-clinician-facing interface are released.
-\end{abstract}
+started, the response is observed, and the next decision depends on it. We
+present MedKG-RL, which couples a biomedical knowledge graph with a
+reinforcement-learning agent for multi-stage treatment selection. Our premise is
+that the two kinds of knowledge a medical graph carries are not equally reliable
+and should enter the agent asymmetrically: safety relations (contraindications
+and major drug--drug interactions) act as a \emph{hard} action shield, while
+efficacy relations (indications), which are incomplete, act only as a
+\emph{soft} prior on action values and reward. We evaluate on MedKG-Sim, a
+simulated environment built from PrimeKG whose ground truth deliberately differs
+from the graph the agent sees. With an intact graph, MedKG-RL controls every
+condition in 63.0\% of simulated patients, against 46.9\% without the graph and
+66.9\% when all graph knowledge is a hard mask. Random deletion of edges does
+not hurt hard masking. When the most effective 80\% of therapies are missing
+from the graph, however, hard masking collapses to 1.9\% while MedKG-RL retains
+34.1\%, with a quarter of the unsafe prescriptions of an all-soft agent. At that
+level the graph no longer improves control over an agent without it, and the
+safety shield is only as good as the safety edges it reads. Each recommendation
+comes with the graph paths that support it and the relations that ruled out
+alternatives.
 
-\begin{IEEEkeywords}
-knowledge graphs, reinforcement learning, clinical decision support,
-explainability, multi-morbidity, treatment pathways
-\end{IEEEkeywords}
+\keywords{Knowledge graphs \and Reinforcement learning \and Clinical decision
+support \and Explainability \and Multi-morbidity \and Treatment pathways}
+\end{abstract}
 
 \section{Introduction}
 
@@ -70,7 +77,7 @@ observes~\cite{yazzourh}, medical expertise enters these systems through
 hand-designed rewards, penalties or constraints rather than through a large
 biomedical graph.
 
-Joining the two raises a question that has not been answered for medicine: how
+Joining the two raises a question that remains open for medicine: how
 should graph knowledge enter the agent? A recent controlled study of
 knowledge-graph injection mechanisms in reinforcement learning~\cite{mechanism}
 found that hard action masking is powerful when the graph is complete and
@@ -81,20 +88,19 @@ clinical case was a null result attributed to poor graph coverage.
 
 Biomedical knowledge graphs are a different regime, and our first finding is
 that the gridworld result does not carry over unchanged. Deleting half of the
-graph's efficacy edges at random leaves hard masking untouched, because each
-condition has tens of effective drugs and a random half still contains good
-ones. What breaks hard masking is the way real knowledge bases are actually
-incomplete: they lag practice, so the therapies they omit are disproportionately
-the effective ones. Under that damage the hard-masked agent is confined to drugs
-that do not work.
+graph's edges at random does not hurt hard masking, because each condition has
+tens of indicated drugs and a random half still contains good ones. What breaks
+hard masking is biased incompleteness. If a knowledge base lags practice, the
+therapies it omits may be disproportionately the effective ones, and the
+hard-masked agent is then confined to drugs that do not work.
 
 The asymmetry we propose follows from a property of the knowledge rather than
-from a preference for soft constraints.
-Their safety relations are conservative and trustworthy: a recorded
-contraindication is a strong reason not to prescribe. Efficacy relations are neither: PrimeKG~\cite{primekg} lists
+from a preference for soft constraints. Safety relations are conservative: a
+recorded contraindication is a strong reason not to prescribe. Efficacy
+relations are far from exhaustive: PrimeKG~\cite{primekg} lists
 553 indication edges for the twelve chronic conditions we study, far fewer than
 the drugs used for them in practice, and a hard constraint on an absent edge
-removes a therapy that works. Treating both alike imports the worse case.
+may remove a therapy that works.
 
 \textbf{Contributions.}
 \begin{enumerate}
@@ -105,15 +111,14 @@ agent must try a therapy, observe the response and switch
 \item We propose \emph{asymmetric knowledge injection}: safety relations as a
 hard action shield, efficacy relations as a soft prior on action values and on
 the reward (Section~\ref{sec:method}).
-\item We release MedKG-Sim, a treatment environment whose ground truth
+\item We build MedKG-Sim, a treatment environment whose ground truth
 deliberately disagrees with the knowledge graph, so that experiments on the
 usefulness of the graph are not circular (Section~\ref{sec:env}).
 \item We report a robustness study under three kinds of graph damage and show
-that \emph{how} a graph is incomplete decides everything: random edge loss is
-harmless because medicine is therapeutically redundant, while the biased
-incompleteness of real knowledge bases is catastrophic for hard masking
-(Section~\ref{sec:robust}).
-\item We produce faithful explanations -- the graph paths behind each
+that \emph{how} a graph is incomplete matters more than how much: random edge
+loss leaves hard masking intact, while losing the most effective therapies makes
+it collapse (Section~\ref{sec:robust}).
+\item We produce explanations -- the graph paths behind each
 recommendation and the relations that ruled out the alternatives -- and a
 clinician-facing interface built on them (Section~\ref{sec:explain}).
 \end{enumerate}
@@ -121,7 +126,7 @@ clinician-facing interface built on them (Section~\ref{sec:explain}).
 \section{Related Work}
 
 \textbf{Safe medication recommendation.} SafeDrug~\cite{safedrug},
-GAMENet and their successors predict the medication set for a visit while
+GAMENet~\cite{gamenet} and their successors predict the medication set for a visit while
 penalising known drug--drug interactions. RES-MR~\cite{resmr} retrieves from
 PrimeKG and fine-tunes a large language model with a risk-aware policy
 objective. These methods produce one set per visit: they do not try, observe
@@ -132,8 +137,7 @@ substantial compute.
 applied to sepsis management, diabetes and oncology; the survey of Yazzourh et
 al.~\cite{yazzourh} catalogues the ways clinical expertise is injected --
 reward design, Q-value penalties, supervised regularisation towards clinician
-actions -- and concludes that these mechanisms need adaptation to the realities
-of precision medicine. None of them uses a biomedical knowledge graph as the
+actions. We are not aware of one that uses a biomedical knowledge graph as the
 source of the constraint.
 
 \textbf{Knowledge graphs in reinforcement learning.} Outside medicine, graph
@@ -141,8 +145,8 @@ knowledge has been injected as state features, action masks and potential-based
 shaping. The controlled comparison of Syed~\cite{mechanism} shows that the
 mechanism, not the amount of knowledge, determines whether the graph helps, and
 that hard masking fails under incomplete knowledge. We bring this finding into
-a clinical setting and show that the correct design is not a single mechanism
-but a split one, chosen per relation type.
+a simulated clinical setting and study a split design, in which the mechanism is
+chosen per relation type.
 
 \textbf{Knowledge-graph path reasoning for explanation.} PoLo~\cite{polo},
 REx~\cite{rex} and KGML-xDTD~\cite{kgmlxdtd} use reinforcement learning to walk
@@ -163,17 +167,19 @@ with no measurable response is discontinued; one that works stays in the
 regimen and constrains later choices through interactions.
 
 The state is
-$x_t = (s_{t}, \mathbb{1}[C], r_t, f_t, t/T, e_t, |r_t|)$,
+$x_t = (s_{t}, \mathbf{1}[C], r_t, f_t, t/T, e_t, |r_t|)$,
 where $r_t$ is the current regimen, $f_t$ the set of discontinued drugs and
 $e_t$ the number of adverse events so far. The reward is
 \begin{equation}
 R_t = \alpha \textstyle\sum_{c \in C} \Delta s_{c,t}
- - \lambda_{\mathrm{ae}} \mathbb{1}[\text{AE}]
- - \lambda_{u} \mathbb{1}[\text{unsafe}]
+ - \lambda_{\mathrm{ae}} \mathbf{1}[\text{AE}]
+ - \lambda_{u} \mathbf{1}[\text{unsafe}]
  - \lambda_{p} |r_t| - \lambda_{i} \bar{s}_t,
 \end{equation}
 with a terminal bonus when every condition falls below the control threshold.
-The last term charges the cost of leaving disease uncontrolled, so inaction is
+Here $r_t$ is the regimen after stage $t$, $\bar{s}_t$ the mean severity, and
+the weights are $\alpha=10$, $\lambda_{\mathrm{ae}}=2$, $\lambda_u=5$,
+$\lambda_p=0.15$ and $\lambda_i=1$; the bonus is 5. The last term charges the cost of leaving disease uncontrolled, so inaction is
 not a safe default. Hidden per-patient drug sensitivity makes the response
 stochastic from the agent's point of view, which is what makes observing and
 switching necessary.
@@ -198,8 +204,9 @@ penalty $\lambda_m$ to the training reward.
 action. They enter in two ways. First as a prior on action values: the greedy
 action is $\arg\max_{d \in \mathcal{A}_t} [Q(x_t, d) + \beta\,\pi(d, C)]$ where
 $\pi(d, C)$ is the fraction of the patient's conditions for which the graph
-records an indication. Second as reward shaping, $+\gamma\,\pi(d,C)$ during
-training only; all reported metrics use the true reward. Exploration samples
+records an indication. Second as reward shaping, $+\kappa\,\pi(d,C)$ during
+training only; all reported metrics use the true reward. We use $\beta=1.5$,
+$\kappa=1$ and $\lambda_m=0.15$. Exploration samples
 from $\mathcal{A}_t$ with weights $0.05 + \pi(d,C)$, so the graph focuses
 exploration without closing any door.
 
@@ -212,7 +219,7 @@ reach.
 drug--drug edges. We use a transparent proxy: an interacting pair is major when
 the two drugs share at least $\tau$ side-effect phenotypes, modelling additive
 toxicity. We set $\tau = 30$, which marks 15\% of interacting pairs as major,
-and report a sensitivity analysis over $\tau$.
+and report a sensitivity analysis over $\tau$ in Section~\ref{sec:sig}.
 
 \textbf{Learner.} All learning agents use the same duelling double DQN with two
 hidden layers of 256 units, $\gamma = 0.95$, Adam at $7\times10^{-4}$, replay
@@ -250,38 +257,38 @@ cohort of 300 patients that no agent trained on.
 
 \begin{figure}[t]
 \centering
-\includegraphics[width=\columnwidth]{figures/learning_curves.png}
+\includegraphics[width=0.8\textwidth]{figures/learning_curves.png}
 \caption{Training return under the true objective. The knowledge graph mainly
-buys sample efficiency: the graph-guided agents reach the final performance of
-the graph-free agent within a few hundred episodes.}
+buys sample efficiency early in training. Shading is one s.d.\ over 5 seeds.}
 \label{fig:curves}
 \end{figure}
 
 \subsection{Main result}
 
-Table~\ref{tab:main} shows that any use of the graph beats none: the graph-free
-DQN controls every condition in 39.2\% of patients, while each graph-guided
-agent exceeds 50\%. The static guideline rule, which reads the same graph but
-never learns from the response, reaches 30.7\%, so the sequential element
-carries real weight on its own. MedKG-RL issues 0.017 unsafe prescriptions per
-patient, the lowest of any agent and a factor of 119 below a random policy.
+Table~\ref{tab:main} shows that every learning agent that uses the graph has a
+higher mean control rate than the graph-free DQN, which controls every condition
+in 46.9\% of patients. The static guideline rule, which reads the same graph but
+does not learn from the response, reaches 30.7\%. MedKG-RL reaches 63.0\% and
+issues 0.021 unsafe prescriptions per patient, about a fifth of the graph-free
+rate.
 
-With an \emph{intact} graph, hard-masking everything is the strongest agent
-(66.7\% control). We report this plainly: when the efficacy edges are correct,
-deleting every other action is the most efficient way to exploit them. The
+With an \emph{intact} graph, hard-masking everything has the highest mean
+control (66.9\%), although its 3.9-point lead over MedKG-RL is not significant
+over five seeds ($p=0.11$, Table~\ref{tab:sig}). When the efficacy edges are
+correct, deleting every other action is an efficient way to exploit them. The
 ablations separate the two halves of our design. Removing the soft prior costs
-9.5 points of control (0.580 to 0.485); removing the safety shield leaves
-control unchanged (0.578) but multiplies unsafe prescriptions by seven (0.017
-to 0.117). The shield is therefore what buys safety and the prior is what buys
-efficacy, which is the division of labour the design assumes.
+9.3 points of control (0.630 to 0.537); removing the safety shield leaves
+control essentially unchanged (0.637) but multiplies unsafe prescriptions by
+nearly seven (0.021 to 0.141). The shield buys safety and the prior buys
+efficacy, which is the division of labour the design assumes. MedKG-RL does,
+however, have the most adverse events of the learning agents (0.84 per patient);
+the shield prevents rule violations, not every side effect.
 
-Fig.~\ref{fig:curves} shows where the graph helps most: sample efficiency.
+Fig.~\ref{fig:curves} shows that the graph also buys sample efficiency.
 Averaged over the 100 episodes before each checkpoint, the graph-free agent is
-still at $-16.0$ return after 250 episodes, while MedKG-RL is already at $+1.1$
-and the all-hard agent at $+2.7$; the graph-free agent needs roughly eight
-times as much interaction to reach the return MedKG-RL has after 250 episodes.
-In a clinical setting, where interaction is the scarce resource, this is the
-practically important difference.
+at $-15.8$ return after 250 episodes, while MedKG-RL is at $+1.7$ and the
+all-hard agent at $+3.1$; the graph-free agent needs about 1,000 episodes, four
+times as many, to reach the return MedKG-RL has after 250.
 
 \subsection{Robustness to an unreliable graph}
 \label{sec:robust}
@@ -290,47 +297,71 @@ practically important difference.
 
 \begin{figure}[t]
 \centering
-\includegraphics[width=\columnwidth]{figures/robustness.png}
+\includegraphics[width=0.92\textwidth]{figures/robustness.png}
 \caption{Performance as the agent's knowledge graph is damaged while the world
-keeps the truth. Random damage (a, b) barely separates the agents; damage that
-removes the effective therapies (c) separates them completely.}
+keeps the truth. The dashed line is the graph-free agent, which damage cannot
+reach. Bars are one s.d.\ over 5 seeds.}
 \label{fig:robust}
 \end{figure}
 
 We damage the agent's graph in three ways while the simulated world keeps the
-truth, so that the experiment measures the agent's reliance on the graph and
-nothing else.
+truth. Random deletion and random rewiring affect every relation, safety edges
+included. The third kind removes only indications: for each condition, the
+fraction of indicated drugs with the highest true efficacy, which models a
+knowledge base that lags practice in the worst way. These runs use a smaller
+budget (1,200 episodes, 200 test patients), under which the graph-free agent
+controls 40.5\% of patients with 0.144 unsafe prescriptions each.
 
-\textbf{Random deletion does not break hard masking.} Deleting up to half of
-the graph's edges at random leaves the all-hard agent untouched
-(Fig.~\ref{fig:robust}a); if anything it improves, because a smaller candidate
-set is easier to learn over. This contradicts the brittleness reported for grid
-worlds~\cite{mechanism}, and the reason is \emph{therapeutic redundancy}. The
-mean true efficacy of the best drug still reachable through the graph falls
-only from 0.441 to 0.412 when 80\% of indication edges are deleted at random,
-because each condition has tens of effective drugs. Randomly forgetting
-medicine rarely forgets everything that works. Random rewiring
-(Fig.~\ref{fig:robust}b) costs every agent a similar 7 to 19 points.
+\textbf{Random deletion does not break hard masking.} The all-hard agent does
+not lose control when up to half of the edges are deleted
+(Table~\ref{tab:robust}, Fig.~\ref{fig:robust}a); it rises from 58.4\% to
+66.8\%, plausibly because a smaller candidate set is easier to learn over. This
+differs from the brittleness reported for grid worlds~\cite{mechanism}, and we
+attribute it to \emph{therapeutic redundancy}: the true efficacy of the best
+drug still reachable through the graph, averaged over conditions, falls only
+from 0.441 to 0.435 when half of the edges go. MedKG-RL has no advantage here
+(46.5\% at 50\% deletion), nor under random rewiring (Fig.~\ref{fig:robust}b),
+where it falls from 53.4\% to 45.5\% and the all-hard agent from 58.4\% to
+50.8\%.
 
-\textbf{Knowledge-base lag does break it.} Real graphs are not missing a random
-sample of therapies; they are missing the newer and more effective ones. We
-model this by deleting, for each condition, the fraction of indicated drugs
-with the highest true efficacy. The same measure now falls steeply: from 0.441
-to 0.088 at 80\% damage. Fig.~\ref{fig:robust}c shows the consequence. The
-all-hard agent, confined to a candidate set from which every good drug has been
-removed, falls from 56.5\% to 20.8\% at 60\% damage and to 1.5\% at 80\% --
-worse than using no graph at all. The all-soft agent survives (23.3\%) but
-prescribes unsafely 0.148 times per patient. MedKG-RL keeps 37.2\% of patients
-controlled, 25 times the all-hard agent and 1.6 times the all-soft agent, at
-0.045 unsafe prescriptions -- a third of the all-soft rate.
+\textbf{The shield is only as good as its edges.} Because random damage also
+hits safety edges, MedKG-RL's unsafe prescriptions rise from 0.041 to 0.177 per
+patient at 50\% deletion, no better than the all-soft agent (0.165). Our safety
+result therefore depends on the premise that safety relations are recorded
+reliably.
 
-\textbf{Reading.} The two halves of the result are consistent with the design
-argument rather than with a blanket preference for soft or hard constraints.
-Hard constraints are safe where the knowledge is both reliable and
-non-exclusive, which is what safety edges are: blocking a contraindicated drug
-never removes the only option. Hard constraints are dangerous where the
-knowledge is incomplete in a biased way, which is what efficacy edges are. An
-agent that applies the same mechanism to both inherits the worse case.
+\textbf{Losing the best therapies does break it.} The best reachable efficacy
+now falls from 0.441 to 0.088 at 80\% damage, and the ranking reverses
+(Fig.~\ref{fig:robust}c). At 30\% the all-hard agent still leads MedKG-RL
+(48.8\% against 41.2\%). At 60\% MedKG-RL is ahead (34.2\% against 23.0\%),
+though not significantly. At 80\% the all-hard agent, confined to a candidate
+set without good drugs, collapses to 1.9\%, far below using no graph at all,
+while MedKG-RL keeps 34.1\%. The all-soft agent also survives (30.0\%), and its
+control does not differ significantly from ours; what separates the two is
+safety, at 0.121 unsafe prescriptions per patient against 0.029. MedKG-RL's
+control at this level is not better than that of the graph-free agent (40.5\%),
+so what it retains from such a graph is safety rather than efficacy.
+
+\textbf{Reading.} The results fit the design argument better than a blanket
+preference for soft or hard constraints. A hard constraint is safe where the
+knowledge is reliable and non-exclusive: blocking a contraindicated drug rarely
+removes the only option. It is dangerous where the knowledge may be incomplete
+in a biased way, as efficacy edges may be. Splitting the mechanism by relation
+avoids both the collapse of the all-hard agent and the unsafe prescriptions of
+the all-soft one.
+
+\subsection{Significance and Sensitivity}
+\label{sec:sig}
+
+\input{tables/significance}
+\input{tables/tau}
+
+Table~\ref{tab:sig} tests the comparisons above. With five seeds the tests have
+little power, and the $p$-values are not corrected for multiple comparisons, so
+values near 0.05 should be read as suggestive.
+Table~\ref{tab:tau} varies the threshold $\tau$ that defines a major
+interaction. The four agents keep the same order of control rate at
+$\tau=15$, 30 and 50, so the comparison does not hinge on our choice of 30.
 
 \subsection{Explanations}
 \label{sec:explain}
@@ -339,15 +370,15 @@ Each recommendation is returned with the graph paths that support it --
 indication edges to the patient's conditions, and the drug's protein targets --
 together with the minor interactions it carries and the list of drugs the
 shield removed, each with its reason. Because the shield is a set operation on
-graph edges and the prior is a function of those same edges, the explanation is
-not post-hoc: it names the relations that actually determined the action set
-and biased the choice.
+graph edges and the prior is a function of those same edges, the explanation
+names the relations that actually determined the action set and biased the
+choice; the learned value that completes the score is shown but not explained.
 
 \section{Clinical Interface}
 
-\begin{figure*}[t]
+\begin{figure}[t]
 \centering
-\includegraphics[width=\textwidth]{figures/interface.png}
+\includegraphics[width=0.85\textwidth]{figures/interface.png}
 \caption{The clinician-facing interface at the first stage for a patient with
 hypertension, type 2 diabetes and depression. Each option carries its score
 decomposed into the learned value and the knowledge-graph prior, the indication
@@ -355,9 +386,9 @@ edges that support it, its protein targets and its recorded side effects; the
 panel at the foot lists the drugs the safety shield removed and the relation
 that removed each.}
 \label{fig:ui}
-\end{figure*}
+\end{figure}
 
-We release a web application in which a clinician enters the patient's
+We provide a web application in which a clinician enters the patient's
 conditions and severities, sees the ranked recommendation with its supporting
 paths, prescribes, observes the simulated response, and continues. A panel
 lists the drugs the knowledge graph ruled out and why. The interface is a thin
@@ -369,59 +400,52 @@ what the clinician reads is what the policy acted on (Fig.~\ref{fig:ui}).
 
 Patients are simulated. Our claims concern the relative robustness of
 knowledge-injection mechanisms, not the clinical correctness of any particular
-drug sequence. The efficacy and adverse-event parameters of the world are drawn
-from disclosed ranges rather than measured from data. The severity of
-drug--drug interactions is a proxy derived from shared side effects. The
-transfer of these findings to real trajectories, for which the released
-environment and code are designed, remains to be done.
+drug sequence, and the system is not fit for clinical use. The efficacy and
+adverse-event parameters of the world are drawn from fixed ranges rather than
+measured from data. The severity of drug--drug interactions is a proxy derived
+from shared side effects. The biased damage is constructed from the simulator's
+true efficacies and is a stress test; we have not measured how real knowledge
+bases are incomplete. Each damage level uses one damaged copy of the graph, and
+five seeds give limited statistical power. Transfer to real patient
+trajectories remains to be tested.
 
 \section{Conclusion}
 
-Medical knowledge graphs carry relations of unequal reliability, and a
-reinforcement-learning agent should not treat them alike. Using safety
-relations as a hard shield and efficacy relations as a soft prior costs 8.7
-points of control when the graph is perfect and returns 35.7 points when the
-graph is incomplete in the way real knowledge bases are. The deciding property
-is not how much of the graph is wrong but which part: a constraint may be hard
-only where the knowledge behind it is both reliable and non-exclusive. We
-release the environment, the agents and the clinical interface so that the same
-question can be asked of real trajectories.
+Medical knowledge graphs carry relations of unequal reliability, and an
+agent that learns from them need not treat them alike. In simulation, using
+safety relations as a hard shield and efficacy relations as a soft prior gives
+control close to full hard masking when the graph is intact, and avoids its
+collapse when the most effective therapies are missing (34.1\% against 1.9\%),
+while prescribing unsafely about a quarter as often as an all-soft agent. The
+benefit is specific: it does not appear under random damage, and it relies on
+safety edges being recorded. Whether a constraint should be hard depends less on
+how much of the graph is wrong than on which part.\ifblind\else{} The code,
+environment and interface are available at \url{https://github.com/greeshma855/medkg-rl}.\fi
 
-\section*{Acknowledgment}
+\ifblind\else
+\subsubsection*{Acknowledgements.}
+The authors thank Ms.~Arshiya, Department of Computer Science and Engineering,
+Keshav Memorial Institute of Technology, for her guidance.
+\fi
 
-The authors thank Ms. Arshiya, Department of Computer Science and Engineering,
-Keshav Memorial Institute of Technology, for her guidance throughout this work.
+\subsubsection*{Use of AI Tools.}\mbox{}\par\smallskip\noindent
+\fbox{\parbox{0.96\textwidth}{\textbf{[AUTHORS: COMPLETE THIS STATEMENT BEFORE
+SUBMISSION. Springer Nature requires the use of AI tools beyond copy editing to
+be documented here.]}}}
 
-\begin{thebibliography}{00}
-\bibitem{primekg} P. Chandak, K. Huang, and M. Zitnik, ``Building a knowledge
-graph to enable precision medicine,'' \emph{Scientific Data}, vol. 10, no. 67,
-2023.
-\bibitem{kare} P. Jiang et al., ``Reasoning-enhanced healthcare predictions
-with knowledge graph community retrieval,'' in \emph{Proc. ICLR}, 2025.
-\bibitem{graphcare} P. Jiang et al., ``GraphCare: Enhancing healthcare
-predictions with personalized knowledge graphs,'' in \emph{Proc. ICLR}, 2024.
-\bibitem{ramehr} R. Xu et al., ``RAM-EHR: Retrieval augmentation meets clinical
-predictions on electronic health records,'' in \emph{Proc. ACL}, 2024.
-\bibitem{safedrug} C. Yang, C. Xiao, F. Ma, L. Glass, and J. Sun, ``SafeDrug:
-Dual molecular graph encoders for recommending effective and safe drug
-combinations,'' in \emph{Proc. IJCAI}, 2021.
-\bibitem{resmr} C. Wang et al., ``RES-MR: Risk-aware reasoning for explainable
-and safe medication recommendation,'' in \emph{Proc. SIGIR}, 2026.
-\bibitem{yazzourh} S. Yazzourh, N. Savy, P. Saint-Pierre, and M. R. Kosorok,
-dynamic treatment regimes,'' \emph{International Statistical Review}, 2024.
-\bibitem{mechanism} M. S. Syed, ``The mechanism matters: When knowledge graphs
-help reinforcement learning,'' arXiv:2607.19616, 2026.
-\bibitem{polo} Y. Liu, M. Hildebrandt, M. Joblin, M. Ringsquandl, R. Raissouni,
-and V. Tresp, ``Neural multi-hop reasoning with logical rules on biomedical
-knowledge graphs,'' in \emph{Proc. ESWC}, 2021.
-\bibitem{rex} ``Rewarding explainability in drug repurposing with knowledge
-graphs,'' in \emph{Proc. IJCAI}, 2025.
-\bibitem{kgmlxdtd} C. Ma et al., ``KGML-xDTD: A knowledge graph-based machine
-learning framework for drug treatment prediction and mechanism description,''
-\emph{GigaScience}, vol. 12, 2023.
-\bibitem{retain} E. Choi, M. T. Bahadori, J. Sun, J. Kulas, A. Schuetz, and
-W. Stewart, ``RETAIN: An interpretable predictive model for healthcare using
-reverse time attention mechanism,'' in \emph{Proc. NeurIPS}, 2016.
+\begin{thebibliography}{99}
+\bibitem{primekg} Chandak, P., Huang, K., Zitnik, M.: Building a knowledge graph to enable precision medicine. Sci. Data \textbf{10}, 67 (2023). \doi{10.1038/s41597-023-01960-3}
+\bibitem{kare} Jiang, P., Xiao, C., Jiang, M., Bhatia, P., Kass-Hout, T., Sun, J., Han, J.: Reasoning-enhanced healthcare predictions with knowledge graph community retrieval. In: International Conference on Learning Representations (ICLR) (2025)
+\bibitem{graphcare} Jiang, P., Xiao, C., Cross, A., Sun, J.: GraphCare: enhancing healthcare predictions with personalized knowledge graphs. In: International Conference on Learning Representations (ICLR) (2024)
+\bibitem{ramehr} Xu, R., Shi, W., Yu, Y., Zhuang, Y., Jin, B., Wang, M.D., Ho, J., Yang, C.: RAM-EHR: retrieval augmentation meets clinical predictions on electronic health records. In: Proceedings of the 62nd Annual Meeting of the Association for Computational Linguistics (Volume 2: Short Papers), pp. 754--765 (2024). \doi{10.18653/v1/2024.acl-short.68}
+\bibitem{safedrug} Yang, C., Xiao, C., Ma, F., Glass, L., Sun, J.: SafeDrug: dual molecular graph encoders for recommending effective and safe drug combinations. In: Proceedings of the 30th International Joint Conference on Artificial Intelligence (IJCAI) (2021)
+\bibitem{gamenet} Shang, J., Xiao, C., Ma, T., Li, H., Sun, J.: GAMENet: graph augmented memory networks for recommending medication combination. In: Proceedings of the AAAI Conference on Artificial Intelligence, vol.~33, pp. 1126--1133 (2019). \doi{10.1609/aaai.v33i01.33011126}
+\bibitem{resmr} Wang, C., Li, J., Wang, S., Li, Y., Gu, H., Lu, W.: RES-MR: risk-aware reasoning for explainable and safe medication recommendation. arXiv:2610.14474 (2026)
+\bibitem{yazzourh} Yazzourh, S., Savy, N., Saint-Pierre, P., Kosorok, M.R.: Medical knowledge integration into reinforcement learning algorithms for dynamic treatment regimes. Int. Stat. Rev. \textbf{94}(2), 382--411 (2026). \doi{10.1111/insr.12617}
+\bibitem{mechanism} Syed, M.S.: The mechanism matters: when knowledge graphs help reinforcement learning. arXiv:2607.19616 (2026)
+\bibitem{polo} Liu, Y., Hildebrandt, M., Joblin, M., Ringsquandl, M., Raissouni, R., Tresp, V.: Neural multi-hop reasoning with logical rules on biomedical knowledge graphs. In: Verborgh, R., et al. (eds.) ESWC 2021. LNCS, vol. 12731. Springer, Cham (2021). \doi{10.1007/978-3-030-77385-4_22}
+\bibitem{rex} Nunes, S., Badreddine, S., Pesquita, C.: Rewarding explainability in drug repurposing with knowledge graphs. In: Proceedings of the 34th International Joint Conference on Artificial Intelligence (IJCAI), pp. 4624--4632 (2025). \doi{10.24963/ijcai.2025/515}
+\bibitem{kgmlxdtd} Ma, C., Zhou, Z., Liu, H., Koslicki, D.: KGML-xDTD: a knowledge graph-based machine learning framework for drug treatment prediction and mechanism description. GigaScience \textbf{12}, giad057 (2023). \doi{10.1093/gigascience/giad057}
 \end{thebibliography}
 
 \end{document}

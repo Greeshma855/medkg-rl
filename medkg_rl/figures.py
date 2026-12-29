@@ -21,7 +21,7 @@ plt.rcParams.update(
         "font.size": 9,
         "axes.spines.top": False,
         "axes.spines.right": False,
-        "figure.dpi": 200,
+        "figure.dpi": 300,
         "savefig.bbox": "tight",
         "axes.grid": True,
         "grid.alpha": 0.25,
@@ -40,6 +40,8 @@ COLORS = {
     "medkg_rl": "#15803d",
 }
 LABEL = {k: v.name for k, v in AGENTS.items()}
+# same names as the tables
+LABEL.update(dqn_hard_all="DQN, all-hard KG", dqn_soft_all="DQN, all-soft KG", medkg_rl="MedKG-RL")
 
 
 def smooth(xs: list[float], w: int = 50) -> list[float]:
@@ -57,7 +59,7 @@ def fig_learning_curves(runs: list[dict], out: pathlib.Path) -> None:
             by_agent[r["agent"]].append(r["curve"])
     if not by_agent:
         return
-    fig, ax = plt.subplots(figsize=(5.2, 3.1))
+    fig, ax = plt.subplots(figsize=(4.8, 2.6))
     for key in ("dqn_nokg", "dqn_hard_all", "dqn_soft_all", "medkg_rl"):
         curves = by_agent.get(key)
         if not curves:
@@ -109,10 +111,14 @@ def fig_robustness(rob: list[dict], out: pathlib.Path) -> None:
         return
     grouped: dict[tuple, list[dict]] = defaultdict(list)
     for r in rob:
-        grouped[(r["mode"], r["fraction"], r["agent"])].append(r["metrics"])
+        if r["mode"] == "clean":  # the shared undamaged point of every panel
+            for m in ("delete", "corrupt", "bias"):
+                grouped[(m, 0.0, r["agent"])].append(r["metrics"])
+        else:
+            grouped[(r["mode"], r["fraction"], r["agent"])].append(r["metrics"])
     order = ["delete", "corrupt", "bias"]
     modes = [m for m in order if any(k[0] == m for k in grouped)]
-    agents = [a for a in COLORS if any(k[2] == a for k in grouped)]
+    agents = [a for a in COLORS if a != "dqn_nokg" and any(k[2] == a for k in grouped)]
 
     fig, axes = plt.subplots(2, len(modes), figsize=(7.2, 4.4), sharey="row")
     titles = {
@@ -144,6 +150,10 @@ def fig_robustness(rob: list[dict], out: pathlib.Path) -> None:
                     xs, yy, yerr=ee, color=COLORS[key], marker="o", ms=3.2, lw=1.4,
                     capsize=2, elinewidth=0.7, label=LABEL[key],
                 )
+            base = grouped.get((mode, 0.0, "dqn_nokg"))
+            if base:  # uses no graph, so damage cannot reach it
+                ax.axhline(statistics.mean([r[metric] for r in base]), color=COLORS["dqn_nokg"],
+                           ls="--", lw=1.1, label=LABEL["dqn_nokg"])
             if row == 0:
                 ax.set_title(titles.get(mode, mode), fontsize=8.5)
             if col == 0:
